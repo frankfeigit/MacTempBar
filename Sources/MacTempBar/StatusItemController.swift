@@ -104,6 +104,7 @@ final class StatusItemController: NSObject {
     /// the window would appear behind other apps' windows.
     private func openSettings() {
         NSApp.activate(ignoringOtherApps: true)
+        settings.refreshLaunchAtLoginStatus() // the switch follows the real status
         if let window = settingsWindow {
             window.makeKeyAndOrderFront(nil)
             return

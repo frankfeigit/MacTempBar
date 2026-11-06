@@ -31,11 +31,31 @@ struct SettingsView: View {
                 Text(settings.string(.aggAverage)).tag(AppSettings.CPUAggregate.average)
                 Text(settings.string(.aggMaximum)).tag(AppSettings.CPUAggregate.maximum)
             }
-            // Real implementation arrives in T2.6.
-            Toggle(settings.string(.launchAtLogin), isOn: $settings.launchAtLogin)
+            launchAtLoginRow
         }
         .padding(20)
         .frame(width: 340)
+    }
+
+    /// Launch-at-login switch driven by `SMAppService.mainApp.status` (T2.6),
+    /// with approval hint and registration error below it.
+    @ViewBuilder
+    private var launchAtLoginRow: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Toggle(settings.string(.launchAtLogin), isOn: Binding(
+                get: { settings.launchAtLogin },
+                set: { settings.setLaunchAtLogin($0) }))
+            if settings.launchAtLoginStatus == .requiresApproval {
+                Text(settings.string(.launchAtLoginApproval))
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+            }
+            if let error = settings.launchAtLoginError {
+                Text(settings.string(.launchAtLoginFailed) + error)
+                    .font(.system(size: 11))
+                    .foregroundColor(.red)
+            }
+        }
     }
 
     /// Toggle binding that enforces "at least one menu-bar item stays on".

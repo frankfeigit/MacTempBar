@@ -38,6 +38,8 @@ enum L10n {
         case aggAverage
         case aggMaximum
         case launchAtLogin
+        case launchAtLoginFailed
+        case launchAtLoginApproval
     }
 
     static func string(_ key: Key, language: Language) -> String {
@@ -81,6 +83,8 @@ enum L10n {
             Key.aggAverage.rawValue: "平均值",
             Key.aggMaximum.rawValue: "最大值",
             Key.launchAtLogin.rawValue: "开机启动",
+            Key.launchAtLoginFailed.rawValue: "注册失败：",
+            Key.launchAtLoginApproval.rawValue: "请在「系统设置 → 通用 → 登录项」中允许。",
         ],
         .en: [
             Key.power.rawValue: "Power",
@@ -110,6 +114,8 @@ enum L10n {
             Key.aggAverage.rawValue: "Average",
             Key.aggMaximum.rawValue: "Maximum",
             Key.launchAtLogin.rawValue: "Launch at login",
+            Key.launchAtLoginFailed.rawValue: "Failed to register: ",
+            Key.launchAtLoginApproval.rawValue: "Allow it in System Settings → General → Login Items.",
         ],
     ]
 }

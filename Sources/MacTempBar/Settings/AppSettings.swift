@@ -1,5 +1,7 @@
 import Foundation
 
+import ServiceManagement
+
 import SensorCore
 
 /// User settings (T2.5): persisted in `UserDefaults`, effective immediately.
@@ -37,8 +39,10 @@ final class AppSettings: ObservableObject {
     @Published var showsFan: Bool { didSet { put(.showsFan, showsFan) } }
     /// Overrides the aggregate of the profile's first cpuTemp source.
     @Published var cpuAggregate: CPUAggregate { didSet { put(.cpuAggregate, cpuAggregate.rawValue) } }
-    /// Placeholder switch; real implementation arrives in T2.6.
-    @Published var launchAtLogin: Bool { didSet { put(.launchAtLogin, launchAtLogin) } }
+    /// Launch-at-login state comes from `SMAppService`, not UserDefaults (T2.6).
+    @Published private(set) var launchAtLoginStatus = SMAppService.mainApp.status
+    /// Last register/unregister failure, shown under the switch; nil = none.
+    @Published var launchAtLoginError: String?
 
     private let defaults: UserDefaults
 
@@ -53,7 +57,6 @@ final class AppSettings: ObservableObject {
         showsPower = Self.boolValue(defaults, .showsPower, fallback: true)
         showsFan = Self.boolValue(defaults, .showsFan, fallback: true)
         cpuAggregate = Self.enumValue(defaults, .cpuAggregate, CPUAggregate.self, .average)
-        launchAtLogin = Self.boolValue(defaults, .launchAtLogin, fallback: false)
     }
 
     // MARK: - Language & text
@@ -89,6 +92,30 @@ final class AppSettings: ObservableObject {
 
     var temperatureUnitSymbol: String { unit == .celsius ? "°C" : "°F" }
 
+    // MARK: - Launch at login (T2.6)
+
+    /// Switch state: registered (or waiting for the user's approval).
+    var launchAtLogin: Bool {
+        launchAtLoginStatus == .enabled || launchAtLoginStatus == .requiresApproval
+    }
+
+    /// Re-reads the real service status; called when the settings window opens.
+    func refreshLaunchAtLoginStatus() {
+        launchAtLoginStatus = SMAppService.mainApp.status
+    }
+
+    /// Registers/unregisters the app; failures surface under the switch.
+    /// Ad-hoc signed builds may only work from `/Applications`.
+    func setLaunchAtLogin(_ on: Bool) {
+        do {
+            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+            launchAtLoginError = nil
+        } catch {
+            launchAtLoginError = error.localizedDescription
+        }
+        refreshLaunchAtLoginStatus()
+    }
+
     // MARK: - Menu-bar toggles
 
     func shows(_ item: MenuItem) -> Bool {
@@ -122,7 +149,6 @@ final class AppSettings: ObservableObject {
         case showsPower = "mtb.showsPower"
         case showsFan = "mtb.showsFan"
         case cpuAggregate = "mtb.cpuAggregate"
-        case launchAtLogin = "mtb.launchAtLogin"
     }
 
     private func put(_ key: Keys, _ value: Any) {
