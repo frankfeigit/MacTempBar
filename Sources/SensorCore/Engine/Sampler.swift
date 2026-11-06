@@ -133,7 +133,7 @@ public actor Sampler {
         let date = Date()
         guard let smc, let config else {
             return Snapshot(date: date, cpuTemp: nil, cpuSource: nil, gpuTemp: nil, gpuSource: nil,
-                            systemPowerW: nil, powerSource: nil, fans: [], details: [:])
+                            systemPowerW: nil, powerSource: nil, fans: [], details: [])
         }
 
         let readings = config.tempKeys.compactMap { key -> SensorReading? in
@@ -158,7 +158,7 @@ public actor Sampler {
                         gpuTemp: temps.gpu?.valueC, gpuSource: temps.gpu?.label,
                         systemPowerW: power?.value, powerSource: power?.source,
                         fans: readFans(smc: smc),
-                        details: detailed ? readDetails(config.details, hid: hid) : [:])
+                        details: detailed ? readDetails(config.details, hid: hid) : [])
     }
 
     /// PSTR first, IOReport SoC as the alternate staleness reference (§3).
@@ -211,12 +211,12 @@ public actor Sampler {
     }
 
     private func readDetails(_ details: [MachineProfile.Detail],
-                             hid: [(name: String, celsius: Double)]) -> [String: Double] {
-        var values: [String: Double] = [:]
+                             hid: [(name: String, celsius: Double)]) -> [DetailReading] {
+        var values: [DetailReading] = []
         for detail in details {
             guard let value = detailValue(detail, hid: hid), isPlausible(value, unit: detail.unit)
             else { continue }
-            values[detail.label] = value
+            values.append(DetailReading(label: detail.label, value: value, unit: detail.unit))
         }
         return values
     }

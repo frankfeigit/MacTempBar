@@ -1,5 +1,19 @@
 import Foundation
 
+/// One entry of the popover's "all sensors" list: profile order is kept,
+/// `unit` comes from the profile detail ("W" / "C").
+public struct DetailReading: Codable {
+    public let label: String
+    public let value: Double
+    public let unit: String
+
+    public init(label: String, value: Double, unit: String) {
+        self.label = label
+        self.value = value
+        self.unit = unit
+    }
+}
+
 /// One aggregated sample: what the menu bar shows and what history stores.
 /// A `nil` metric renders as `--`.
 public struct Snapshot: Codable {
@@ -14,12 +28,12 @@ public struct Snapshot: Codable {
     /// Which source produced `systemPowerW` (the fallback chain varies per machine).
     public let powerSource: SourceLabel?
     public let fans: [FanReading]
-    /// Raw sensor values for the popover's "all sensors" list.
-    public let details: [String: Double]
+    /// Extra sensors for the popover's "all sensors" list, in profile order.
+    public let details: [DetailReading]
 
     public init(date: Date, cpuTemp: Double?, cpuSource: String?, gpuTemp: Double?, gpuSource: String?,
                 systemPowerW: Double?, powerSource: SourceLabel?,
-                fans: [FanReading], details: [String: Double]) {
+                fans: [FanReading], details: [DetailReading]) {
         self.date = date
         self.cpuTemp = cpuTemp
         self.cpuSource = cpuSource

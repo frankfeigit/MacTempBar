@@ -83,8 +83,8 @@ final class StatusItemController: NSObject {
         store.snapshot = snapshot
         history.record(snapshot) // keeps filling while the popover is closed
         var parts: [String] = []
-        if showsCPU { parts.append(Self.celsius(snapshot.cpuTemp)) }
-        if showsGPU { parts.append(Self.celsius(snapshot.gpuTemp)) }
+        if showsCPU { parts.append(Self.prefixed("C", snapshot.cpuTemp, "°")) }
+        if showsGPU { parts.append(Self.prefixed("G", snapshot.gpuTemp, "°")) }
         if showsPower {
             parts.append(snapshot.systemPowerW.map { "\(Int($0.rounded()))W" } ?? "--")
         }
@@ -99,15 +99,17 @@ final class StatusItemController: NSObject {
         ])
     }
 
-    private static func celsius(_ value: Double?) -> String {
-        value.map { "\(Int($0.rounded()))°" } ?? "--"
+    /// `C54°` / `C--` — prefixed so the four values stay distinguishable.
+    private static func prefixed(_ prefix: String, _ value: Double?, _ unit: String) -> String {
+        guard let value else { return "\(prefix)--" }
+        return "\(prefix)\(Int(value.rounded()))\(unit)"
     }
 
     /// With several fans the fastest one wins; a parked fan (0 rpm) is a
-    /// real reading, not `--`.
+    /// real reading (`F0`), not `F--`.
     private static func fanText(_ snapshot: Snapshot) -> String {
-        guard let fan = snapshot.fans.max(by: { $0.rpm < $1.rpm }) else { return "--" }
-        return String(format: "%.0f", fan.rpm)
+        guard let fan = snapshot.fans.max(by: { $0.rpm < $1.rpm }) else { return "F--" }
+        return "F\(Int(fan.rpm.rounded()))"
     }
 }
 
@@ -117,6 +119,15 @@ extension StatusItemController: NSPopoverDelegate {
     /// Detailed reads (popover's "全部传感器") only while it is open.
     nonisolated func popoverWillShow(_ notification: Notification) {
         Task { await sampler.setDetailed(true) }
+    }
+
+    /// The disclosure control would otherwise grab keyboard focus and show a
+    /// stray blue focus ring (macOS 13-compatible: clear the first responder).
+    nonisolated func popoverDidShow(_ notification: Notification) {
+        guard let popover = notification.object as? NSPopover else { return }
+        Task { @MainActor in
+            popover.contentViewController?.view.window?.makeFirstResponder(nil)
+        }
     }
 
     nonisolated func popoverDidClose(_ notification: Notification) {

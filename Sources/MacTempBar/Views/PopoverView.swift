@@ -65,7 +65,7 @@ struct PopoverView: View {
 
     @ViewBuilder
     private var details: some View {
-        let entries = (store.snapshot?.details ?? [:]).sorted { $0.key < $1.key }
+        let entries = store.snapshot?.details ?? []
         if entries.isEmpty {
             Text("无数据（采样中…）")
                 .font(.system(size: 9))
@@ -73,11 +73,11 @@ struct PopoverView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         } else {
             VStack(alignment: .leading, spacing: 2) {
-                ForEach(entries, id: \.key) { entry in
+                ForEach(entries, id: \.label) { entry in
                     HStack {
-                        Text(entry.key)
+                        Text(entry.label)
                         Spacer()
-                        Text(String(format: "%.1f", entry.value))
+                        Text(Self.formatted(entry))
                             .foregroundColor(.secondary)
                     }
                     .font(.system(size: 9))
@@ -94,7 +94,17 @@ struct PopoverView: View {
     }
 
     private func watts(_ value: Double?) -> String {
-        value.map { "\(Int($0.rounded()))W" } ?? "--"
+        value.map { String(format: "%.1fW", $0) } ?? "--"
+    }
+
+    /// Profile units: "W" → "4.9 W", "C" → "52.7°C"; anything else bare.
+    private static func formatted(_ entry: DetailReading) -> String {
+        let value = String(format: "%.1f", entry.value)
+        switch entry.unit {
+        case "W": return "\(value) W"
+        case "C": return "\(value)°C"
+        default: return value
+        }
     }
 
     /// "最低 1200 – 最高 7200 rpm"; partial limits degrade gracefully.

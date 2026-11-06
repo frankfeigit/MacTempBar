@@ -17,7 +17,10 @@ final class SnapshotTests: XCTestCase {
                 FanReading(index: 0, rpm: 2150, min: 1200, max: 7200),
                 FanReading(index: 1, rpm: 0, min: nil, max: nil),
             ],
-            details: ["TC0P": 51.0, "PSTR": 18.5]
+            details: [
+                DetailReading(label: "TC0P", value: 51.0, unit: "C"),
+                DetailReading(label: "PSTR", value: 18.5, unit: "W"),
+            ]
         )
 
         let data = try JSONEncoder().encode(snapshot)
@@ -34,13 +37,14 @@ final class SnapshotTests: XCTestCase {
         XCTAssertEqual(decoded.fans[0].rpm, 2150)
         XCTAssertEqual(decoded.fans[0].max, 7200)
         XCTAssertNil(decoded.fans[1].min)
-        XCTAssertEqual(decoded.details["TC0P"], 51.0)
+        XCTAssertEqual(decoded.details.first { $0.label == "TC0P" }?.value, 51.0)
+        XCTAssertEqual(decoded.details.first { $0.label == "PSTR" }?.unit, "W")
     }
 
     func testEmptySnapshotRoundTrip() throws {
         let snapshot = Snapshot(date: Date(timeIntervalSince1970: 0), cpuTemp: nil, cpuSource: nil,
                                 gpuTemp: nil, gpuSource: nil,
-                                systemPowerW: nil, powerSource: nil, fans: [], details: [:])
+                                systemPowerW: nil, powerSource: nil, fans: [], details: [])
         let decoded = try JSONDecoder().decode(Snapshot.self, from: try JSONEncoder().encode(snapshot))
         XCTAssertNil(decoded.cpuTemp)
         XCTAssertNil(decoded.powerSource)
