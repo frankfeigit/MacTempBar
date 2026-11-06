@@ -21,6 +21,37 @@ final class HistoryStoreTests: XCTestCase {
         XCTAssertEqual(segments.count, 2)
     }
 
+    /// Value, all-nil gap marker (75 s later), value (2 s after that):
+    /// the gap must stay nil and split the line into exactly 2 segments.
+    func testGapMarkerSplitsIntoTwoSegments() {
+        let store = HistoryStore()
+        let t = Date(timeIntervalSince1970: 1_700_000_000)
+        store.record(snapshot(power: 10, at: t))
+        store.record(gap(at: t.addingTimeInterval(75)))
+        store.record(snapshot(power: 11, at: t.addingTimeInterval(77)))
+
+        let power = store.series(AppSettings()).first { $0.id == "power" }!
+        XCTAssertEqual(power.points.count, 3)
+        XCTAssertNil(power.points[1].value)
+        let segments = SparklineView.segments(from: power.points, interval: power.interval)
+        XCTAssertEqual(segments.count, 2)
+    }
+
+    /// Two gap markers in a row (resume + wake-gap guard) collapse into one.
+    func testConsecutiveGapMarkersCollapse() {
+        let store = HistoryStore()
+        let t = Date(timeIntervalSince1970: 1_700_000_000)
+        store.record(snapshot(power: 10, at: t))
+        store.record(gap(at: t.addingTimeInterval(75)))
+        store.record(gap(at: t.addingTimeInterval(76)))
+        XCTAssertEqual(store.snapshots.count, 2)
+    }
+
+    private func gap(at date: Date) -> Snapshot {
+        Snapshot(date: date, cpuTemp: nil, cpuSource: nil, gpuTemp: nil, gpuSource: nil,
+                 systemPowerW: nil, powerSource: nil, fans: [], details: [])
+    }
+
     private func snapshot(power: Double?, at date: Date = Date()) -> Snapshot {
         Snapshot(date: date, cpuTemp: 50, cpuSource: "CPU", gpuTemp: 48, gpuSource: "GPU",
                  systemPowerW: power, powerSource: nil, fans: [], details: [])

@@ -24,9 +24,12 @@ struct SparklineView: View {
     /// The line plot with the padded [min, max] y-domain applied.
     private var chart: some View {
         Chart {
-            ForEach(Array(Self.segments(from: series.points, interval: series.interval).enumerated()), id: \.offset) { _, segment in
+            ForEach(Array(Self.segments(from: series.points, interval: series.interval).enumerated()), id: \.offset) { index, segment in
                 ForEach(segment, id: \.date) { point in
-                    LineMark(x: .value("时间", point.date), y: .value(series.title, point.value))
+                    // Per-segment series id: without it Swift Charts merges
+                    // every segment into one line and bridges the gaps.
+                    LineMark(x: .value("时间", point.date), y: .value(series.title, point.value),
+                             series: .value("segment", index))
                         .foregroundStyle(.blue)
                         .interpolationMethod(.monotone)
                 }

@@ -44,4 +44,10 @@ public struct Snapshot: Codable {
         self.fans = fans
         self.details = details
     }
+
+    /// All metrics empty: a gap marker that splits the sparklines (T2.7).
+    /// Never carries values — a gap must not copy the previous snapshot.
+    public var isGap: Bool {
+        cpuTemp == nil && gpuTemp == nil && systemPowerW == nil && fans.isEmpty
+    }
 }

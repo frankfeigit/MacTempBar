@@ -87,8 +87,15 @@ final class HistoryStore: ObservableObject {
 
     func record(_ snapshot: Snapshot) {
         guard !paused else { return }
+        // One gap marker is enough: never stack two (resume + wakeGap guard).
+        if snapshot.isGap, snapshots.last?.isGap == true {
+            lifecycleLog.log("record gap skipped, previous point is already a gap")
+            return
+        }
         let epoch = String(format: "%.3f", snapshot.date.timeIntervalSince1970)
-        if let last = snapshots.last {
+        if snapshot.isGap {
+            lifecycleLog.log("record date \(epoch, privacy: .public) gap")
+        } else if let last = snapshots.last {
             let delta = String(format: "%.3f", snapshot.date.timeIntervalSince(last.date))
             lifecycleLog.log("record date \(epoch, privacy: .public) delta \(delta, privacy: .public)s")
         } else {
@@ -102,7 +109,9 @@ final class HistoryStore: ObservableObject {
         guard value != paused else { return }
         paused = value
         guard !value else { return }
-        append(Snapshot(date: Date(), cpuTemp: nil, cpuSource: nil, gpuTemp: nil,
+        // All-nil gap marker (never the previous snapshot's values), routed
+        // through record so it is logged and deduplicated.
+        record(Snapshot(date: Date(), cpuTemp: nil, cpuSource: nil, gpuTemp: nil,
                         gpuSource: nil, systemPowerW: nil, powerSource: nil,
                         fans: [], details: []))
     }
