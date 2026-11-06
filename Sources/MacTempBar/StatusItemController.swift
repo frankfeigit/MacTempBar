@@ -1,14 +1,16 @@
 import AppKit
+import SwiftUI
 
 import SensorCore
 
-/// Renders Sampler snapshots into the menu-bar item (T2.2).
+/// Renders Sampler snapshots into the menu-bar item (T2.2) and toggles the
+/// details popover (T2.3).
 ///
 /// Snapshots arrive from the Sampler actor's background loop; this class is
 /// `@MainActor`, so every `NSStatusItem` update hops back to the main thread.
 /// Default layout `52° 47° 18W 2150`; unreadable items show `--`.
 @MainActor
-final class StatusItemController {
+final class StatusItemController: NSObject {
     /// Menu-bar item toggles; wired to settings in a later task.
     var showsCPU = true
     var showsGPU = true
@@ -19,11 +21,23 @@ final class StatusItemController {
     private let sampler: Sampler
     private var streamTask: Task<Void, Never>?
 
+    private let store = SnapshotStore()
+    private lazy var popover: NSPopover = {
+        let popover = NSPopover()
+        popover.behavior = .transient
+        popover.contentViewController = NSHostingController(rootView: PopoverView(store: store))
+        popover.delegate = self
+        return popover
+    }()
+
     private static let font = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .regular)
 
     init(sampler: Sampler = Sampler()) {
         self.sampler = sampler
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        super.init()
+        statusItem.button?.target = self
+        statusItem.button?.action = #selector(togglePopover(_:))
         render("--")
     }
 
@@ -45,12 +59,26 @@ final class StatusItemController {
     func stop() {
         streamTask?.cancel()
         streamTask = nil
+        popover.close()
         Task { await sampler.stop() }
+    }
+
+    // MARK: - Popover
+
+    @objc private func togglePopover(_ sender: Any?) {
+        guard let button = statusItem.button else { return }
+        if popover.isShown {
+            popover.performClose(sender)
+        } else {
+            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+            popover.contentViewController?.view.window?.makeKey()
+        }
     }
 
     // MARK: - Rendering
 
     private func update(_ snapshot: Snapshot) {
+        store.snapshot = snapshot
         var parts: [String] = []
         if showsCPU { parts.append(Self.celsius(snapshot.cpuTemp)) }
         if showsGPU { parts.append(Self.celsius(snapshot.gpuTemp)) }
@@ -77,5 +105,18 @@ final class StatusItemController {
     private static func fanText(_ snapshot: Snapshot) -> String {
         guard let fan = snapshot.fans.max(by: { $0.rpm < $1.rpm }) else { return "--" }
         return String(format: "%.0f", fan.rpm)
+    }
+}
+
+// MARK: - NSPopoverDelegate
+
+extension StatusItemController: NSPopoverDelegate {
+    /// Detailed reads (popover's "全部传感器") only while it is open.
+    nonisolated func popoverWillShow(_ notification: Notification) {
+        Task { await sampler.setDetailed(true) }
+    }
+
+    nonisolated func popoverDidClose(_ notification: Notification) {
+        Task { await sampler.setDetailed(false) }
     }
 }
