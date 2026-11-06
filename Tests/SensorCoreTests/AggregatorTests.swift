@@ -208,6 +208,43 @@ final class AggregatorTests: XCTestCase {
         XCTAssertEqual(result.gpu?.label, "≈CPU")
     }
 
+    // MARK: - Hold timer & EMA under intermittent validity
+
+    /// Tg valid once (45.5) then always invalid; TVMR constant 50, hold 30 s.
+    func testHoldExpiresByTimestampAndSwitchesToNearbySensor() {
+        let aggregator = Aggregator()
+        let gpu = metric([smcSource(["Tg04"], .avg, label: "GPU"),
+                          smcSource(["TVMR"], .max, label: "GPU (nearby sensor)")], holdSeconds: 30)
+        func sample(t: Double, tg: Double?) -> Aggregator.TemperatureResult? {
+            aggregator.sample(cpu: metric([]), gpu: gpu,
+                              smc: [reading("Tg04", tg), reading("TVMR", 50)],
+                              hid: [], at: t0.addingTimeInterval(t)).gpu
+        }
+        XCTAssertEqual(sample(t: 0, tg: 45.5)?.valueC, 45.5)
+        for t in stride(from: 2.0, through: 30.0, by: 2.0) {
+            let result = sample(t: t, tg: nil)
+            XCTAssertEqual(result?.valueC, 45.5, "t=\(t): must hold the last EMA value")
+            XCTAssertEqual(result?.label, "GPU", "t=\(t): must not switch inside the hold window")
+        }
+        let switched = sample(t: 32, tg: nil)
+        XCTAssertEqual(switched?.label, "GPU (nearby sensor)", "t=32: beyond holdSeconds ⇒ switch")
+        XCTAssertEqual(switched?.valueC, 50)
+    }
+
+    /// EMA seeded at 50; Tg valid every 3rd sample at 45.5 ⇒ EMA must chase down.
+    func testEMAChasesDuringIntermittentValidity() {
+        let aggregator = Aggregator()  // alpha 0.3
+        let gpu = metric([smcSource(["Tg04"], .avg, label: "GPU")])
+        var last: Aggregator.TemperatureResult?
+        for i in 0 ..< 20 {
+            last = aggregator.sample(cpu: metric([]), gpu: gpu,
+                                     smc: [reading("Tg04", i == 0 ? 50 : (i % 3 == 0 ? 45.5 : nil))],
+                                     hid: [], at: t0.addingTimeInterval(Double(i) * 2)).gpu
+        }
+        XCTAssertLessThan(try! XCTUnwrap(last?.valueC), 47,
+                          "EMA must move toward 45.5 across intermittent valid samples")
+    }
+
     // MARK: - Fixture replay (T1.5 test requirement)
 
     private struct Dump: Decodable {

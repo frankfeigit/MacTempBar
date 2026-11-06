@@ -27,6 +27,22 @@ public final class Aggregator {
         public let valueC: Double
         /// Label of the source actually used, or "≈CPU" for the GPU fallback.
         public let label: String
+        /// Diagnostics for `sensorprobe live --debug`.
+        public let debug: TemperatureDebug
+    }
+
+    /// Per-sample diagnostics of the source that produced the result.
+    public struct TemperatureDebug {
+        /// Valid (post-filter) readings of that source in this sample.
+        public let validCount: Int
+        /// Raw aggregate of those readings; `nil` when none were valid.
+        public let rawAggregate: Double?
+        /// True when this sample had no valid reading and reused the held EMA.
+        public let holding: Bool
+        /// Seconds since that source's last valid reading.
+        public let secondsSinceValid: Double?
+        /// EMA output after this sample.
+        public let ema: Double?
     }
 
     private let alpha: Double
@@ -58,7 +74,9 @@ public final class Aggregator {
         let cpu = sampleMetric(cpuMetric, byKey: byKey, hid: hid, date: date, state: cpuState)
         var gpu = sampleMetric(gpuMetric, byKey: byKey, hid: hid, date: date, state: gpuState)
         if gpu == nil, gpuMetric.fallbackToCpu == true, let cpu {
-            gpu = TemperatureResult(valueC: cpu.valueC, label: "≈CPU")
+            let debug = TemperatureDebug(validCount: 0, rawAggregate: nil, holding: true,
+                                         secondsSinceValid: nil, ema: cpu.valueC)
+            gpu = TemperatureResult(valueC: cpu.valueC, label: "≈CPU", debug: debug)
         }
         return (cpu, gpu)
     }
@@ -77,8 +95,10 @@ public final class Aggregator {
         // Aggregate every source each sample so an earlier source that
         // recovers can be switched back to immediately (§1 rule 3).
         var raws: [Int: Double] = [:]
+        var counts: [Int: Int] = [:]
         for (index, source) in metric.sources.enumerated() {
             let values = validValues(for: source, byKey: byKey, hid: hid, state: state)
+            counts[index] = values.count
             if let raw = Self.aggregate(values, mode: source.aggregate) { raws[index] = raw }
         }
         func freshHold(_ index: Int) -> Bool {
@@ -93,8 +113,14 @@ public final class Aggregator {
                 state.sources[index] = sourceState
             }
             state.active = index
+            let debug = TemperatureDebug(validCount: counts[index] ?? 0,
+                                         rawAggregate: raw,
+                                         holding: raw == nil,
+                                         secondsSinceValid: sourceState.lastValid
+                                            .map { date.timeIntervalSince($0.date) },
+                                         ema: sourceState.ema)
             return TemperatureResult(valueC: sourceState.lastValid!.value,
-                                     label: metric.sources[index].label)
+                                     label: metric.sources[index].label, debug: debug)
         }
 
         let earliestValid = raws.keys.min()
