@@ -54,7 +54,27 @@ final class HistoryStore: ObservableObject {
 
     @Published private(set) var snapshots: [Snapshot] = []
 
+    /// T2.7: while paused (sleep / screen lock) nothing is recorded and the
+    /// resume inserts an all-nil gap snapshot so the sparklines break
+    /// instead of connecting the pre-sleep and post-wake points.
+    private var paused = false
+
     func record(_ snapshot: Snapshot) {
+        guard !paused else { return }
+        append(snapshot)
+    }
+
+    /// Pauses recording (sleep/lock) or resumes it (wake/unlock) with a gap.
+    func setPaused(_ value: Bool) {
+        guard value != paused else { return }
+        paused = value
+        guard !value else { return }
+        append(Snapshot(date: Date(), cpuTemp: nil, cpuSource: nil, gpuTemp: nil,
+                        gpuSource: nil, systemPowerW: nil, powerSource: nil,
+                        fans: [], details: []))
+    }
+
+    private func append(_ snapshot: Snapshot) {
         snapshots.append(snapshot)
         if snapshots.count > Self.capacity {
             snapshots.removeFirst(snapshots.count - Self.capacity)

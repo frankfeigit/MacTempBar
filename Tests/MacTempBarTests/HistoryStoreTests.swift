@@ -1,0 +1,84 @@
+import XCTest
+
+import SensorCore
+
+@testable import MacTempBar
+
+/// Sleep/screen-lock recording rules (T2.7): nothing is recorded while
+/// paused, and resuming leaves an all-nil gap point so the sparklines break
+/// instead of drawing a straight line across the sleep window.
+@MainActor
+final class HistoryStoreTests: XCTestCase {
+    private func snapshot(power: Double?) -> Snapshot {
+        Snapshot(date: Date(), cpuTemp: 50, cpuSource: "CPU", gpuTemp: 48, gpuSource: "GPU",
+                 systemPowerW: power, powerSource: nil, fans: [], details: [])
+    }
+
+    func testRecordsNormallyWhenNotPaused() {
+        let store = HistoryStore()
+        store.record(snapshot(power: 10))
+        store.record(snapshot(power: 11))
+        XCTAssertEqual(store.snapshots.count, 2)
+    }
+
+    func testPausedStoreDropsSnapshots() {
+        let store = HistoryStore()
+        store.setPaused(true)
+        store.record(snapshot(power: 10))
+        XCTAssertTrue(store.snapshots.isEmpty)
+    }
+
+    func testResumeInsertsOneGapPoint() {
+        let store = HistoryStore()
+        store.record(snapshot(power: 10))
+        store.setPaused(true)
+        store.record(snapshot(power: 99)) // slept through this one
+        store.setPaused(false)
+        store.setPaused(false) // repeated unlock must not add a second gap
+        store.record(snapshot(power: 12))
+
+        XCTAssertEqual(store.snapshots.count, 3)
+        let gap = store.snapshots[1]
+        XCTAssertNil(gap.cpuTemp)
+        XCTAssertNil(gap.gpuTemp)
+        XCTAssertNil(gap.systemPowerW)
+        XCTAssertTrue(gap.fans.isEmpty)
+        XCTAssertEqual(store.snapshots[2].systemPowerW, 12)
+    }
+
+    /// The gap must reach every series, including the fan ones.
+    func testGapSplitsEverySeriesIncludingFans() {
+        let store = HistoryStore()
+        store.record(snapshotWithFan(rpm: 2000))
+        store.setPaused(true)
+        store.setPaused(false)
+        store.record(snapshotWithFan(rpm: 2100))
+
+        let series = store.series(AppSettings())
+        XCTAssertEqual(series.count, 4) // cpu, gpu, power, fan 1
+        for metric in series {
+            XCTAssertEqual(metric.points.count, 3)
+            XCTAssertNil(metric.points[1].value, "\(metric.id) has no gap")
+        }
+    }
+
+    func testGapPointSurvivesWindowTrimming() {
+        let store = HistoryStore()
+        store.record(snapshot(power: 10))
+        store.setPaused(true)
+        store.setPaused(false)
+        // Fill to exactly capacity: trimming drops the pre-sleep point,
+        // the gap must survive at the front of the window.
+        for index in 1 ..< HistoryStore.capacity {
+            store.record(snapshot(power: Double(index)))
+        }
+        XCTAssertEqual(store.snapshots.count, HistoryStore.capacity)
+        XCTAssertEqual(store.snapshots.filter { $0.systemPowerW == nil }.count, 1)
+    }
+
+    private func snapshotWithFan(rpm: Double) -> Snapshot {
+        Snapshot(date: Date(), cpuTemp: 50, cpuSource: "CPU", gpuTemp: 48, gpuSource: "GPU",
+                 systemPowerW: 10, powerSource: nil,
+                 fans: [FanReading(index: 1, rpm: rpm, min: nil, max: nil)], details: [])
+    }
+}

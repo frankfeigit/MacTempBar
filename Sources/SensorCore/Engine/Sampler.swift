@@ -64,6 +64,16 @@ public actor Sampler {
         lastIOReport = nil
     }
 
+    /// T2.7 sleep/wake: close and reopen the hardware, then sample again.
+    /// The new `MetricResolver` re-selects the power source from the top of
+    /// the chain, and the reopened IOReport subscription uses its first sample
+    /// only as a baseline, so the energy accumulated during sleep can never
+    /// appear as a power spike.
+    public func restart() {
+        stop()
+        start()
+    }
+
     public func setInterval(_ seconds: TimeInterval) {
         guard seconds > 0 else { return }
         interval = seconds

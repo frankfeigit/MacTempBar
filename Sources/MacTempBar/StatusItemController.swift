@@ -76,6 +76,36 @@ final class StatusItemController: NSObject {
         Task { await sampler.stop() }
     }
 
+    // MARK: - Sleep & screen lock (T2.7)
+
+    private var samplingPaused = false
+    private var resumeTask: Task<Void, Never>?
+
+    /// Sleep or screen lock: stop sampling; the history stops recording (the
+    /// sleep window later shows as a gap in the sparklines).
+    func pauseSampling() {
+        guard !samplingPaused else { return }
+        samplingPaused = true
+        resumeTask?.cancel()
+        history.setPaused(true)
+        Task { await sampler.stop() }
+    }
+
+    /// Wake or unlock: wait 2 s for the hardware to settle, then reopen
+    /// SMC/IOReport. `restart()` re-selects the power source and makes the
+    /// first IOReport sample baseline-only, so no sleep-energy spike.
+    func resumeSampling() {
+        guard samplingPaused else { return }
+        resumeTask?.cancel()
+        resumeTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            guard let self, !Task.isCancelled, self.samplingPaused else { return }
+            self.samplingPaused = false
+            self.history.setPaused(false) // records the sleep gap
+            await self.sampler.restart()
+        }
+    }
+
     // MARK: - Popover
 
     /// Cap: 85 % of the visible height of the screen the status item lives
