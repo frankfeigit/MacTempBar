@@ -22,10 +22,12 @@ final class StatusItemController: NSObject {
     private var streamTask: Task<Void, Never>?
 
     private let store = SnapshotStore()
+    private let history = HistoryStore()
     private lazy var popover: NSPopover = {
         let popover = NSPopover()
         popover.behavior = .transient
-        popover.contentViewController = NSHostingController(rootView: PopoverView(store: store))
+        popover.contentViewController = NSHostingController(
+            rootView: PopoverView(store: store, history: history))
         popover.delegate = self
         return popover
     }()
@@ -79,6 +81,7 @@ final class StatusItemController: NSObject {
 
     private func update(_ snapshot: Snapshot) {
         store.snapshot = snapshot
+        history.record(snapshot) // keeps filling while the popover is closed
         var parts: [String] = []
         if showsCPU { parts.append(Self.celsius(snapshot.cpuTemp)) }
         if showsGPU { parts.append(Self.celsius(snapshot.gpuTemp)) }

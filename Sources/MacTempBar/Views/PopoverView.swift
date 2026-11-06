@@ -15,6 +15,7 @@ final class SnapshotStore: ObservableObject {
 /// second status item.
 struct PopoverView: View {
     @ObservedObject var store: SnapshotStore
+    @ObservedObject var history: HistoryStore
     @State private var showAllSensors = false
 
     var body: some View {
@@ -26,6 +27,10 @@ struct PopoverView: View {
             MetricRow(title: "功耗", value: watts(store.snapshot?.systemPowerW),
                       source: SourceText.power(store.snapshot?.powerSource))
             fans
+            Divider()
+            ForEach(history.series()) { series in
+                SparklineView(series: series)
+            }
             Divider()
             DisclosureGroup("全部传感器", isExpanded: $showAllSensors) {
                 details
