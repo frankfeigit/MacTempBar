@@ -28,7 +28,8 @@ final class StatusItemController: NSObject {
         popover.behavior = .transient
         popover.contentViewController = NSHostingController(
             rootView: PopoverView(store: store, history: history, settings: settings,
-                                  openSettings: { [weak self] in self?.openSettings() }))
+                                  openSettings: { [weak self] in self?.openSettings() },
+                                  maxHeightProvider: { [weak self] in Self.popoverMaxHeight(button: self?.statusItem.button) }))
         popover.delegate = self
         return popover
     }()
@@ -76,6 +77,13 @@ final class StatusItemController: NSObject {
     }
 
     // MARK: - Popover
+
+    /// Cap: 85 % of the visible height of the screen the status item lives
+    /// on (the popover must never run off the top of a small display).
+    private static func popoverMaxHeight(button: NSStatusBarButton?) -> CGFloat {
+        let screen = button?.window?.screen ?? NSScreen.main
+        return (screen?.visibleFrame.height ?? 900) * 0.85
+    }
 
     @objc private func togglePopover(_ sender: Any?) {
         guard let button = statusItem.button else { return }

@@ -18,9 +18,15 @@ struct MetricSeries: Identifiable {
     var minValue: Double? { points.compactMap(\.value).min() }
     var maxValue: Double? { points.compactMap(\.value).max() }
 
-    func format(_ value: Double?) -> String {
-        guard let value else { return "--" }
-        return String(format: "%.1f%@", value, unit)
+    /// "51.2–58.4°C" / "9.8–10.4W" / "2490–2515 rpm"; "--" without data.
+    var rangeText: String {
+        guard let minValue, let maxValue else { return "--" }
+        return "\(formatted(minValue))–\(formatted(maxValue))\(unit)"
+    }
+
+    /// Temperatures and watts keep one decimal; rpm reads better as integer.
+    private func formatted(_ value: Double) -> String {
+        unit == " rpm" ? String(Int(value.rounded())) : String(format: "%.1f", value)
     }
 }
 

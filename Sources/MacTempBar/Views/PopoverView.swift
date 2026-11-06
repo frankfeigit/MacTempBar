@@ -18,24 +18,28 @@ struct PopoverView: View {
     @ObservedObject var history: HistoryStore
     @ObservedObject var settings: AppSettings
     var openSettings: () -> Void
+    /// Popover height cap: 85 % of the screen the status item lives on.
+    var maxHeightProvider: () -> CGFloat
     @State private var showAllSensors = false
 
     var body: some View {
+        let lines = sparklines
         VStack(alignment: .leading, spacing: 8) {
-            MetricRow(title: "CPU", value: temperature(store.snapshot?.cpuTemp),
-                      source: store.snapshot?.cpuSource)
-            MetricRow(title: "GPU", value: temperature(store.snapshot?.gpuTemp),
-                      source: store.snapshot?.gpuSource)
-            MetricRow(title: settings.string(.power), value: watts(store.snapshot?.systemPowerW),
-                      source: SourceText.power(store.snapshot?.powerSource))
-            fans
-            Divider()
-            ForEach(history.series(settings)) { series in
-                SparklineView(series: series)
-            }
+            metricRow("CPU", temperature(store.snapshot?.cpuTemp),
+                      store.snapshot?.cpuSource, lines["cpuTemp"])
+            metricRow("GPU", temperature(store.snapshot?.gpuTemp),
+                      store.snapshot?.gpuSource, lines["gpuTemp"])
+            metricRow(settings.string(.power), watts(store.snapshot?.systemPowerW),
+                      SourceText.power(store.snapshot?.powerSource), lines["power"])
+            fans(lines["fan"])
             Divider()
             DisclosureGroup(settings.string(.allSensors), isExpanded: $showAllSensors) {
-                details
+                // Scrolls when the capped popover height is reached; the four
+                // metric rows above keep their fixed size and stay visible.
+                ScrollView {
+                    details
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             .font(.system(size: 11))
             HStack {
@@ -47,18 +51,32 @@ struct PopoverView: View {
         }
         .padding(12)
         .frame(width: 260)
+        .frame(maxHeight: maxHeightProvider())
     }
 
     // MARK: - Sections
 
-    private var fans: some View {
+    /// One row: title, large value + source, inline sparkline on the right.
+    private func metricRow(_ title: String, _ value: String,
+                           _ source: String?, _ series: MetricSeries?) -> some View {
+        HStack(spacing: 8) {
+            MetricRow(title: title, value: value, source: source)
+            if let series { SparklineView(series: series) }
+        }
+    }
+
+    /// The fan rows; the first one carries the max-rpm sparkline.
+    private func fans(_ fanSeries: MetricSeries?) -> some View {
         Group {
             if let fans = store.snapshot?.fans, !fans.isEmpty {
-                ForEach(fans, id: \.index) { fan in
-                    MetricRow(title: fanTitle(fan.index),
-                              value: fan.rpm == 0 ? settings.string(.stopped)
-                                                  : "\(Int(fan.rpm.rounded())) rpm",
-                              source: fanLimits(fan))
+                ForEach(Array(fans.enumerated()), id: \.element.index) { offset, fan in
+                    HStack(spacing: 8) {
+                        MetricRow(title: fanTitle(fan.index),
+                                  value: fan.rpm == 0 ? settings.string(.stopped)
+                                                      : "\(Int(fan.rpm.rounded())) rpm",
+                                  source: fanLimits(fan))
+                        if offset == 0, let fanSeries { SparklineView(series: fanSeries) }
+                    }
                 }
             } else {
                 MetricRow(title: settings.string(.fan), value: "--", source: nil)
@@ -91,6 +109,11 @@ struct PopoverView: View {
     }
 
     // MARK: - Formatting
+
+    /// The four history series keyed by id, for the inline sparklines.
+    private var sparklines: [String: MetricSeries] {
+        Dictionary(uniqueKeysWithValues: history.series(settings).map { ($0.id, $0) })
+    }
 
     /// "风扇1" / "Fan 1" — the space only reads well in English.
     private func fanTitle(_ index: Int) -> String {
