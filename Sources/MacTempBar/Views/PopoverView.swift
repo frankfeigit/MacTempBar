@@ -50,16 +50,17 @@ struct PopoverView: View {
             .controlSize(.small)
         }
         .padding(12)
-        .frame(width: 260)
+        .frame(width: 320)
         .frame(maxHeight: maxHeightProvider())
     }
 
     // MARK: - Sections
 
     /// One row: title, large value + source, inline sparkline on the right.
+    /// The chart + min–max block is vertically centered against the value.
     private func metricRow(_ title: String, _ value: String,
                            _ source: String?, _ series: MetricSeries?) -> some View {
-        HStack(spacing: 8) {
+        HStack(alignment: .center, spacing: 8) {
             MetricRow(title: title, value: value, source: source)
             if let series { SparklineView(series: series) }
         }
@@ -70,7 +71,7 @@ struct PopoverView: View {
         Group {
             if let fans = store.snapshot?.fans, !fans.isEmpty {
                 ForEach(Array(fans.enumerated()), id: \.element.index) { offset, fan in
-                    HStack(spacing: 8) {
+                    HStack(alignment: .center, spacing: 8) {
                         MetricRow(title: fanTitle(fan.index),
                                   value: fan.rpm == 0 ? settings.string(.stopped)
                                                       : "\(Int(fan.rpm.rounded())) rpm",

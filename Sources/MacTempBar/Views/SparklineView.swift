@@ -10,22 +10,33 @@ struct SparklineView: View {
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {
-            Chart {
-                ForEach(Array(Self.segments(from: series.points).enumerated()), id: \.offset) { _, segment in
-                    ForEach(segment, id: \.date) { point in
-                        LineMark(x: .value("时间", point.date), y: .value(series.title, point.value))
-                            .foregroundStyle(.blue)
-                            .interpolationMethod(.monotone)
-                    }
-                }
-            }
-            .chartXAxis(.hidden)
-            .chartYAxis(.hidden)
-            .frame(width: 90, height: 26)
+            chart
+                .frame(width: 90, height: 26)
 
             Text(series.rangeText)
                 .font(.system(size: 8))
                 .foregroundColor(.secondary)
+        }
+    }
+
+    /// The line plot with the padded [min, max] y-domain applied.
+    @ViewBuilder
+    private var chart: some View {
+        let plot = Chart {
+            ForEach(Array(Self.segments(from: series.points).enumerated()), id: \.offset) { _, segment in
+                ForEach(segment, id: \.date) { point in
+                    LineMark(x: .value("时间", point.date), y: .value(series.title, point.value))
+                        .foregroundStyle(.blue)
+                        .interpolationMethod(.monotone)
+                }
+            }
+        }
+        .chartXAxis(.hidden)
+        .chartYAxis(.hidden)
+        if let domain = series.yDomain {
+            plot.chartYScale(domain: domain)
+        } else {
+            plot
         }
     }
 

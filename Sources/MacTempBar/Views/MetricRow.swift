@@ -22,6 +22,8 @@ struct MetricRow: View {
                     Text(source)
                         .font(.system(size: 9))
                         .foregroundColor(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8) // shrink before ever truncating
                 }
             }
             Spacer(minLength: 0)
