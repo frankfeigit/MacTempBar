@@ -8,7 +8,9 @@ final class SnapshotTests: XCTestCase {
         let snapshot = Snapshot(
             date: Date(timeIntervalSince1970: 1_700_000_000),
             cpuTemp: 52.25,
+            cpuSource: "CPU (P + E cores)",
             gpuTemp: nil,
+            gpuSource: nil,
             systemPowerW: 18.5,
             powerSource: SourceLabel(kind: .smc, detail: "PSTR", scope: "system"),
             fans: [
@@ -23,7 +25,9 @@ final class SnapshotTests: XCTestCase {
 
         XCTAssertEqual(decoded.date, snapshot.date)
         XCTAssertEqual(decoded.cpuTemp, 52.25)
+        XCTAssertEqual(decoded.cpuSource, "CPU (P + E cores)")
         XCTAssertNil(decoded.gpuTemp)
+        XCTAssertNil(decoded.gpuSource)
         XCTAssertEqual(decoded.systemPowerW, 18.5)
         XCTAssertEqual(decoded.powerSource, SourceLabel(kind: .smc, detail: "PSTR", scope: "system"))
         XCTAssertEqual(decoded.fans.count, 2)
@@ -34,7 +38,8 @@ final class SnapshotTests: XCTestCase {
     }
 
     func testEmptySnapshotRoundTrip() throws {
-        let snapshot = Snapshot(date: Date(timeIntervalSince1970: 0), cpuTemp: nil, gpuTemp: nil,
+        let snapshot = Snapshot(date: Date(timeIntervalSince1970: 0), cpuTemp: nil, cpuSource: nil,
+                                gpuTemp: nil, gpuSource: nil,
                                 systemPowerW: nil, powerSource: nil, fans: [], details: [:])
         let decoded = try JSONDecoder().decode(Snapshot.self, from: try JSONEncoder().encode(snapshot))
         XCTAssertNil(decoded.cpuTemp)

@@ -132,7 +132,7 @@ public actor Sampler {
     private func sampleNow() -> Snapshot {
         let date = Date()
         guard let smc, let config else {
-            return Snapshot(date: date, cpuTemp: nil, gpuTemp: nil,
+            return Snapshot(date: date, cpuTemp: nil, cpuSource: nil, gpuTemp: nil, gpuSource: nil,
                             systemPowerW: nil, powerSource: nil, fans: [], details: [:])
         }
 
@@ -154,7 +154,8 @@ public actor Sampler {
         let power = config.resolver.sample(battery: battery, reference: powerReference(),
                                            read: readPower)
         return Snapshot(date: date,
-                        cpuTemp: temps.cpu?.valueC, gpuTemp: temps.gpu?.valueC,
+                        cpuTemp: temps.cpu?.valueC, cpuSource: temps.cpu?.label,
+                        gpuTemp: temps.gpu?.valueC, gpuSource: temps.gpu?.label,
                         systemPowerW: power?.value, powerSource: power?.source,
                         fans: readFans(smc: smc),
                         details: detailed ? readDetails(config.details, hid: hid) : [:])

@@ -7,6 +7,8 @@ func runLive(_ args: [String]) {
     let seconds = args.first.flatMap(Int.init)
     let started = Date()
     setbuf(stdout, nil) // flush each line when piped
+    let info = MachineInfo.current
+    print("profile: \(ProfileStore.profile(for: info).map(\.id) ?? "heuristic")")
     let sampler = Sampler()
     Task {
         await sampler.start()
@@ -21,12 +23,15 @@ func runLive(_ args: [String]) {
     dispatchMain()
 }
 
-/// e.g. `CPU 52.1° GPU 47.0° 18.3W(system: SMC PSTR) Fan0 2150rpm`
+/// e.g. `CPU 53.1°[CPU (P + E cores)] GPU 47.0°[GPU] 18.3W(system: SMC PSTR) Fan0 0rpm`
 private func liveLine(_ snapshot: Snapshot) -> String {
-    func celsius(_ value: Double?) -> String {
-        value.map { String(format: "%.1f°", $0) } ?? "--"
+    func celsius(_ value: Double?, _ label: String?) -> String {
+        guard let value else { return "--" }
+        let degrees = String(format: "%.1f°", value)
+        return label.map { "\(degrees)[\($0)]" } ?? degrees
     }
-    var line = "CPU \(celsius(snapshot.cpuTemp)) GPU \(celsius(snapshot.gpuTemp)) "
+    var line = "CPU \(celsius(snapshot.cpuTemp, snapshot.cpuSource)) "
+    line += "GPU \(celsius(snapshot.gpuTemp, snapshot.gpuSource)) "
     if let watts = snapshot.systemPowerW, let source = snapshot.powerSource {
         line += String(format: "%.1fW", watts)
         line += "(\(source.scope): \(source.kind.rawValue.uppercased()) \(source.detail)) "
