@@ -61,13 +61,15 @@ final class HistoryStore: ObservableObject {
         }
     }
 
-    /// The four popover series, oldest → newest. Titles follow the current
-    /// language; temperature values are converted for display only (T2.5).
+    /// The popover series: CPU / GPU / power plus one series per fan index
+    /// seen in the history — fan count follows the snapshots (1 or 2).
+    /// Titles follow the current language; temperature values are converted
+    /// for display only (T2.5).
     func series(_ settings: AppSettings) -> [MetricSeries] {
         let tempUnit = settings.temperatureUnitSymbol
         // Minimum spans in display units: 2 °C == 3.6 °F.
         let tempSpan = settings.unit == .fahrenheit ? 3.6 : 2.0
-        return [
+        var result = [
             MetricSeries(id: "cpuTemp", title: "CPU", unit: tempUnit,
                          points: snapshots.map {
                              SparkPoint(date: $0.date, value: settings.displayTemperature($0.cpuTemp))
@@ -79,10 +81,21 @@ final class HistoryStore: ObservableObject {
             MetricSeries(id: "power", title: settings.string(.power), unit: "W",
                          points: snapshots.map { SparkPoint(date: $0.date, value: $0.systemPowerW) },
                          minSpan: 2.0),
-            MetricSeries(id: "fan", title: settings.string(.fan), unit: " rpm",
-                         points: snapshots.map {
-                             SparkPoint(date: $0.date, value: $0.fans.map(\.rpm).max())
-                         }, minSpan: 300),
         ]
+        let fanIndices = Set(snapshots.flatMap { $0.fans.map(\.index) }).sorted()
+        for index in fanIndices {
+            result.append(MetricSeries(id: "fan\(index)", title: fanTitle(index, settings), unit: " rpm",
+                                       points: snapshots.map {
+                                           SparkPoint(date: $0.date,
+                                                      value: $0.fans.first { $0.index == index }?.rpm)
+                                       }, minSpan: 300))
+        }
+        return result
+    }
+
+    /// "风扇1" / "Fan 1" — same wording as the popover row titles.
+    private func fanTitle(_ index: Int, _ settings: AppSettings) -> String {
+        let word = settings.string(.fan)
+        return settings.language == .zh ? "\(word)\(index)" : "\(word) \(index)"
     }
 }

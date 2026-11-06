@@ -31,7 +31,7 @@ struct PopoverView: View {
                       store.snapshot?.gpuSource, lines["gpuTemp"])
             metricRow(settings.string(.power), watts(store.snapshot?.systemPowerW),
                       SourceText.power(store.snapshot?.powerSource), lines["power"])
-            fans(lines["fan"])
+            fans(lines)
             Divider()
             DisclosureGroup(settings.string(.allSensors), isExpanded: $showAllSensors) {
                 // Scrolls when the capped popover height is reached; the four
@@ -66,17 +66,19 @@ struct PopoverView: View {
         }
     }
 
-    /// The fan rows; the first one carries the max-rpm sparkline.
-    private func fans(_ fanSeries: MetricSeries?) -> some View {
+    /// The fan rows; each fan carries its own rpm sparkline.
+    private func fans(_ lines: [String: MetricSeries]) -> some View {
         Group {
             if let fans = store.snapshot?.fans, !fans.isEmpty {
-                ForEach(Array(fans.enumerated()), id: \.element.index) { offset, fan in
+                ForEach(fans, id: \.index) { fan in
                     HStack(alignment: .center, spacing: 8) {
                         MetricRow(title: fanTitle(fan.index),
                                   value: fan.rpm == 0 ? settings.string(.stopped)
                                                       : "\(Int(fan.rpm.rounded())) rpm",
                                   source: fanLimits(fan))
-                        if offset == 0, let fanSeries { SparklineView(series: fanSeries) }
+                        if let fanSeries = lines["fan\(fan.index)"] {
+                            SparklineView(series: fanSeries)
+                        }
                     }
                 }
             } else {
