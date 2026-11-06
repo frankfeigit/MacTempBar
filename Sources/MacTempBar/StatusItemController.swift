@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 import SensorCore
@@ -8,26 +9,26 @@ import SensorCore
 ///
 /// Snapshots arrive from the Sampler actor's background loop; this class is
 /// `@MainActor`, so every `NSStatusItem` update hops back to the main thread.
-/// Default layout `52° 47° 18W 2150`; unreadable items show `--`.
+/// Menu-bar items, temperature unit and language follow `AppSettings` and
+/// update immediately; unreadable items show `--`.
 @MainActor
 final class StatusItemController: NSObject {
-    /// Menu-bar item toggles; wired to settings in a later task.
-    var showsCPU = true
-    var showsGPU = true
-    var showsPower = true
-    var showsFan = true
+    let settings = AppSettings()
 
     private let statusItem: NSStatusItem
     private let sampler: Sampler
     private var streamTask: Task<Void, Never>?
+    private var settingsCancellable: AnyCancellable?
 
     private let store = SnapshotStore()
     private let history = HistoryStore()
+    private var lastSnapshot: Snapshot?
     private lazy var popover: NSPopover = {
         let popover = NSPopover()
         popover.behavior = .transient
         popover.contentViewController = NSHostingController(
-            rootView: PopoverView(store: store, history: history))
+            rootView: PopoverView(store: store, history: history, settings: settings,
+                                  openSettings: { [weak self] in self?.openSettings() }))
         popover.delegate = self
         return popover
     }()
@@ -41,6 +42,11 @@ final class StatusItemController: NSObject {
         statusItem.button?.target = self
         statusItem.button?.action = #selector(togglePopover(_:))
         render("--")
+        // Any settings change (toggles, unit, language) re-renders right away.
+        // objectWillChange fires just before the value changes, hence async.
+        settingsCancellable = settings.objectWillChange.sink { [weak self] _ in
+            Task { @MainActor in self?.refreshFromSettings() }
+        }
     }
 
     /// Starts the Sampler and keeps the button title in sync with its stream.
@@ -49,6 +55,10 @@ final class StatusItemController: NSObject {
         let sampler = self.sampler
         let stream = sampler.snapshots
         streamTask = Task { [weak self] in
+            let interval = self?.settings.refreshInterval ?? 2
+            let cpuMax = self?.settings.cpuAggregate == .maximum
+            await sampler.setInterval(TimeInterval(interval))
+            await sampler.setCPUMaximum(cpuMax)
             await sampler.start()
             for await snapshot in stream {
                 // The Task inherits this class's @MainActor context, so the
@@ -77,19 +87,65 @@ final class StatusItemController: NSObject {
         }
     }
 
+    // MARK: - Settings window
+
+    private var settingsWindow: NSWindow?
+
+    /// Opens the settings window; if it is already open just raise it.
+    /// The app runs as `.accessory`, so it must be activated explicitly or
+    /// the window would appear behind other apps' windows.
+    private func openSettings() {
+        NSApp.activate(ignoringOtherApps: true)
+        if let window = settingsWindow {
+            window.makeKeyAndOrderFront(nil)
+            return
+        }
+        let hosting = NSHostingController(rootView: SettingsView(settings: settings))
+        let window = NSWindow(contentViewController: hosting)
+        window.title = settings.string(.settingsTitle)
+        window.styleMask = [.titled, .closable] // fixed width: not resizable
+        window.isReleasedWhenClosed = false
+        window.center()
+        settingsWindow = window
+        window.makeKeyAndOrderFront(nil)
+    }
+
     // MARK: - Rendering
 
     private func update(_ snapshot: Snapshot) {
+        lastSnapshot = snapshot
         store.snapshot = snapshot
         history.record(snapshot) // keeps filling while the popover is closed
+        render(Self.title(for: snapshot, settings: settings))
+    }
+
+    /// Settings changed: apply interval/aggregate to the Sampler and redraw
+    /// the menu bar from the last snapshot (no restart needed).
+    private func refreshFromSettings() {
+        let sampler = self.sampler
+        let interval = TimeInterval(settings.refreshInterval)
+        let aggregate: Bool = (settings.cpuAggregate == .maximum)
+        Task { await sampler.setInterval(interval) }
+        Task { await sampler.setCPUMaximum(aggregate) }
+        if let snapshot = lastSnapshot {
+            render(Self.title(for: snapshot, settings: settings))
+        }
+    }
+
+    /// Menu-bar title like `C54° G52° 10W F0`; prefixes are language-invariant.
+    private static func title(for snapshot: Snapshot, settings: AppSettings) -> String {
         var parts: [String] = []
-        if showsCPU { parts.append(Self.prefixed("C", snapshot.cpuTemp, "°")) }
-        if showsGPU { parts.append(Self.prefixed("G", snapshot.gpuTemp, "°")) }
-        if showsPower {
+        if settings.shows(.cpu) {
+            parts.append(prefixed("C", settings.displayTemperature(snapshot.cpuTemp), "°"))
+        }
+        if settings.shows(.gpu) {
+            parts.append(prefixed("G", settings.displayTemperature(snapshot.gpuTemp), "°"))
+        }
+        if settings.shows(.power) {
             parts.append(snapshot.systemPowerW.map { "\(Int($0.rounded()))W" } ?? "--")
         }
-        if showsFan { parts.append(Self.fanText(snapshot)) }
-        render(parts.isEmpty ? "--" : parts.joined(separator: " "))
+        if settings.shows(.fan) { parts.append(fanText(snapshot)) }
+        return parts.isEmpty ? "--" : parts.joined(separator: " ")
     }
 
     private func render(_ text: String) {

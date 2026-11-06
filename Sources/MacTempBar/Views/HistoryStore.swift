@@ -40,16 +40,22 @@ final class HistoryStore: ObservableObject {
         }
     }
 
-    /// The four popover series, oldest → newest.
-    func series() -> [MetricSeries] {
-        [
-            MetricSeries(id: "cpuTemp", title: "CPU", unit: "°C",
-                         points: snapshots.map { SparkPoint(date: $0.date, value: $0.cpuTemp) }),
-            MetricSeries(id: "gpuTemp", title: "GPU", unit: "°C",
-                         points: snapshots.map { SparkPoint(date: $0.date, value: $0.gpuTemp) }),
-            MetricSeries(id: "power", title: "功耗", unit: "W",
+    /// The four popover series, oldest → newest. Titles follow the current
+    /// language; temperature values are converted for display only (T2.5).
+    func series(_ settings: AppSettings) -> [MetricSeries] {
+        let tempUnit = settings.temperatureUnitSymbol
+        return [
+            MetricSeries(id: "cpuTemp", title: "CPU", unit: tempUnit,
+                         points: snapshots.map {
+                             SparkPoint(date: $0.date, value: settings.displayTemperature($0.cpuTemp))
+                         }),
+            MetricSeries(id: "gpuTemp", title: "GPU", unit: tempUnit,
+                         points: snapshots.map {
+                             SparkPoint(date: $0.date, value: settings.displayTemperature($0.gpuTemp))
+                         }),
+            MetricSeries(id: "power", title: settings.string(.power), unit: "W",
                          points: snapshots.map { SparkPoint(date: $0.date, value: $0.systemPowerW) }),
-            MetricSeries(id: "fan", title: "风扇", unit: " rpm",
+            MetricSeries(id: "fan", title: settings.string(.fan), unit: " rpm",
                          points: snapshots.map {
                              SparkPoint(date: $0.date, value: $0.fans.map(\.rpm).max())
                          }),

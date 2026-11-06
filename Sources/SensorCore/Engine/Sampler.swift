@@ -74,6 +74,26 @@ public actor Sampler {
         detailed = on
     }
 
+    /// T2.5 setting: overrides the aggregate of the profile's first cpuTemp
+    /// source; takes effect from the next sample.
+    public func setCPUMaximum(_ on: Bool) {
+        cpuAggregateOverride = on ? .max : .avg
+    }
+
+    private var cpuAggregateOverride: MachineProfile.Aggregate?
+
+    /// `cpuMetric` with `cpuAggregateOverride` applied to the first source.
+    private func effectiveCPUMetric(_ metric: MachineProfile.TempMetric) -> MachineProfile.TempMetric {
+        guard let override = cpuAggregateOverride, let first = metric.sources.first,
+              first.aggregate != override else { return metric }
+        let replaced = MachineProfile.TempSource(kind: first.kind, keys: first.keys,
+                                                 namePattern: first.namePattern,
+                                                 aggregate: override, label: first.label)
+        return MachineProfile.TempMetric(sources: [replaced] + metric.sources.dropFirst(),
+                                         fallbackToCpu: metric.fallbackToCpu,
+                                         holdSeconds: metric.holdSeconds)
+    }
+
     private func runLoop() async {
         while !Task.isCancelled {
             try? await Task.sleep(nanoseconds: UInt64(interval * 1_000_000_000))
@@ -149,7 +169,8 @@ public actor Sampler {
             lastIOReport = (sample.cpu, sample.gpu, sample.ane)
         }
 
-        let temps = aggregator.sample(cpu: config.cpuMetric, gpu: config.gpuMetric,
+        let temps = aggregator.sample(cpu: effectiveCPUMetric(config.cpuMetric),
+                                      gpu: config.gpuMetric,
                                       smc: readings, hid: hid, at: date)
         let power = config.resolver.sample(battery: battery, reference: powerReference(),
                                            read: readPower)

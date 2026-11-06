@@ -36,5 +36,9 @@ let package = Package(
             name: "SensorCoreTests",
             dependencies: ["SensorCore"]
         ),
+        .testTarget(
+            name: "MacTempBarTests",
+            dependencies: ["MacTempBar"]
+        ),
     ]
 )

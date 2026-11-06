@@ -16,30 +16,32 @@ final class SnapshotStore: ObservableObject {
 struct PopoverView: View {
     @ObservedObject var store: SnapshotStore
     @ObservedObject var history: HistoryStore
+    @ObservedObject var settings: AppSettings
+    var openSettings: () -> Void
     @State private var showAllSensors = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            MetricRow(title: "CPU", value: celsius(store.snapshot?.cpuTemp),
+            MetricRow(title: "CPU", value: temperature(store.snapshot?.cpuTemp),
                       source: store.snapshot?.cpuSource)
-            MetricRow(title: "GPU", value: celsius(store.snapshot?.gpuTemp),
+            MetricRow(title: "GPU", value: temperature(store.snapshot?.gpuTemp),
                       source: store.snapshot?.gpuSource)
-            MetricRow(title: "功耗", value: watts(store.snapshot?.systemPowerW),
+            MetricRow(title: settings.string(.power), value: watts(store.snapshot?.systemPowerW),
                       source: SourceText.power(store.snapshot?.powerSource))
             fans
             Divider()
-            ForEach(history.series()) { series in
+            ForEach(history.series(settings)) { series in
                 SparklineView(series: series)
             }
             Divider()
-            DisclosureGroup("全部传感器", isExpanded: $showAllSensors) {
+            DisclosureGroup(settings.string(.allSensors), isExpanded: $showAllSensors) {
                 details
             }
             .font(.system(size: 11))
             HStack {
-                Button("设置…") {} // settings window arrives in a later task
+                Button(settings.string(.settingsButton)) { openSettings() }
                 Spacer()
-                Button("退出") { NSApp.terminate(nil) }
+                Button(settings.string(.quit)) { NSApp.terminate(nil) }
             }
             .controlSize(.small)
         }
@@ -53,12 +55,13 @@ struct PopoverView: View {
         Group {
             if let fans = store.snapshot?.fans, !fans.isEmpty {
                 ForEach(fans, id: \.index) { fan in
-                    MetricRow(title: "风扇\(fan.index)",
-                              value: fan.rpm == 0 ? "停转" : "\(Int(fan.rpm.rounded())) rpm",
-                              source: Self.fanLimits(fan))
+                    MetricRow(title: fanTitle(fan.index),
+                              value: fan.rpm == 0 ? settings.string(.stopped)
+                                                  : "\(Int(fan.rpm.rounded())) rpm",
+                              source: fanLimits(fan))
                 }
             } else {
-                MetricRow(title: "风扇", value: "--", source: nil)
+                MetricRow(title: settings.string(.fan), value: "--", source: nil)
             }
         }
     }
@@ -67,7 +70,7 @@ struct PopoverView: View {
     private var details: some View {
         let entries = store.snapshot?.details ?? []
         if entries.isEmpty {
-            Text("无数据（采样中…）")
+            Text(settings.string(.noDataSampling))
                 .font(.system(size: 9))
                 .foregroundColor(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -77,7 +80,7 @@ struct PopoverView: View {
                     HStack {
                         Text(entry.label)
                         Spacer()
-                        Text(Self.formatted(entry))
+                        Text(formatted(entry))
                             .foregroundColor(.secondary)
                     }
                     .font(.system(size: 9))
@@ -89,31 +92,45 @@ struct PopoverView: View {
 
     // MARK: - Formatting
 
-    private func celsius(_ value: Double?) -> String {
-        value.map { "\(Int($0.rounded()))°C" } ?? "--"
+    /// "风扇1" / "Fan 1" — the space only reads well in English.
+    private func fanTitle(_ index: Int) -> String {
+        let word = settings.string(.fan)
+        return settings.language == .zh ? "\(word)\(index)" : "\(word) \(index)"
+    }
+
+    /// Large value; °F conversion is display-only (T2.5).
+    private func temperature(_ celsius: Double?) -> String {
+        guard let celsius, let shown = settings.displayTemperature(celsius) else { return "--" }
+        return "\(Int(shown.rounded()))\(settings.temperatureUnitSymbol)"
     }
 
     private func watts(_ value: Double?) -> String {
         value.map { String(format: "%.1fW", $0) } ?? "--"
     }
 
-    /// Profile units: "W" → "4.9 W", "C" → "52.7°C"; anything else bare.
-    private static func formatted(_ entry: DetailReading) -> String {
-        let value = String(format: "%.1f", entry.value)
-        switch entry.unit {
-        case "W": return "\(value) W"
-        case "C": return "\(value)°C"
-        default: return value
+    /// Profile units: "W" → "4.9 W", "C" → "52.7°C" (or °F); anything else bare.
+    private func formatted(_ entry: DetailReading) -> String {
+        let value: Double
+        let symbol: String
+        if entry.unit == "C" {
+            value = settings.displayTemperature(entry.value) ?? entry.value
+            symbol = settings.temperatureUnitSymbol
+        } else {
+            value = entry.value
+            symbol = entry.unit == "W" ? " W" : ""
         }
+        return String(format: "%.1f%@", value, symbol)
     }
 
-    /// "最低 1200 – 最高 7200 rpm"; partial limits degrade gracefully.
-    private static func fanLimits(_ fan: FanReading) -> String? {
+    /// "最低 1200 – 最高 7200 rpm" / "min 1200 – max 7200 rpm".
+    private func fanLimits(_ fan: FanReading) -> String? {
         func rpm(_ value: Double?) -> String? { value.map { String(Int($0.rounded())) } }
+        let minWord = settings.string(.minWord)
+        let maxWord = settings.string(.maxWord)
         switch (rpm(fan.min), rpm(fan.max)) {
-        case let (min?, max?): return "最低 \(min) – 最高 \(max) rpm"
-        case let (min?, nil): return "最低 \(min) rpm"
-        case let (nil, max?): return "最高 \(max) rpm"
+        case let (min?, max?): return "\(minWord) \(min) – \(maxWord) \(max) rpm"
+        case let (min?, nil): return "\(minWord) \(min) rpm"
+        case let (nil, max?): return "\(maxWord) \(max) rpm"
         case (nil, nil): return nil
         }
     }
