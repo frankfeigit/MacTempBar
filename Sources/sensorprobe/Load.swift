@@ -17,25 +17,54 @@ func runLoad(_ args: [String]) {
 
 // MARK: - CPU
 
+/// Written once per worker at exit; keeps the compiler from eliminating the
+/// loop. Each worker owns one slot — no reallocation, no cross-thread races.
+private var cpuLoadSink = [Double](repeating: 0, count: 64)
+
 private func runLoadCPU(_ seconds: Int) {
-    let workers = MachineInfo.current.ncpu
+    let workers = min(MachineInfo.current.ncpu, cpuLoadSink.count)
     let deadline = Date().addingTimeInterval(TimeInterval(seconds))
     print("spinning \(workers) compute threads for \(seconds)s")
 
     let finished = DispatchSemaphore(value: 0)
-    for _ in 0 ..< workers {
-        Thread {
-            var x = Double.random(in: 1 ... 2)
-            while Date() < deadline {
-                // ~2M FMAs between deadline checks; sqrt keeps the compiler
-                // from eliminating the loop.
-                for _ in 0 ..< 2_000_000 { x = x.squareRoot() * 1.0000001 + 1e-9 }
-            }
-            withExtendedLifetime(x) { finished.signal() }
-        }.start()
+    for slot in 0 ..< workers {
+        let worker = Thread { cpuWorkerBody(slot: slot, deadline: deadline, finished: finished) }
+        worker.qualityOfService = QualityOfService.userInteractive
+        worker.start()
     }
     for _ in 0 ..< workers { finished.wait() }
     print("cpu load done")
+}
+
+/// One worker: 8 independent SIMD4 FMA chains. A single dependency chain is
+/// latency-bound (~8 W on M4 Pro); parallel chains saturate the FPUs.
+private func cpuWorkerBody(slot: Int, deadline: Date, finished: DispatchSemaphore) {
+    var a0 = SIMD4<Double>.random(in: 1.0 ..< 2.0)
+    var a1 = SIMD4<Double>.random(in: 1.0 ..< 2.0)
+    var a2 = SIMD4<Double>.random(in: 1.0 ..< 2.0)
+    var a3 = SIMD4<Double>.random(in: 1.0 ..< 2.0)
+    var a4 = SIMD4<Double>.random(in: 1.0 ..< 2.0)
+    var a5 = SIMD4<Double>.random(in: 1.0 ..< 2.0)
+    var a6 = SIMD4<Double>.random(in: 1.0 ..< 2.0)
+    var a7 = SIMD4<Double>.random(in: 1.0 ..< 2.0)
+    let b = SIMD4<Double>(repeating: 1.0000001)
+    let c = SIMD4<Double>(repeating: 1e-9)
+
+    while Date() < deadline {
+        for _ in 0 ..< 100_000 {
+            a0 = a0 * b + c
+            a1 = a1 * b + c
+            a2 = a2 * b + c
+            a3 = a3 * b + c
+            a4 = a4 * b + c
+            a5 = a5 * b + c
+            a6 = a6 * b + c
+            a7 = a7 * b + c
+        }
+    }
+    let total = ((a0 + a1) + (a2 + a3)) + ((a4 + a5) + (a6 + a7))
+    cpuLoadSink[slot] = total[0] + total[1] + total[2] + total[3]
+    finished.signal()
 }
 
 // MARK: - GPU
@@ -59,7 +88,7 @@ private func runLoadGPU(_ seconds: Int) {
           let function = library.makeFunction(name: "burn"),
           let pipeline = try? device.makeComputePipelineState(function: function),
           let queue = device.makeCommandQueue(),
-          let buffer = try? device.makeBuffer(length: 4096, options: .storageModeShared)
+          let buffer = device.makeBuffer(length: 4096, options: .storageModeShared)
     else {
         print("Metal unavailable")
         exit(1)
