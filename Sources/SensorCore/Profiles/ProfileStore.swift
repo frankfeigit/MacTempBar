@@ -29,6 +29,15 @@ public struct MachineProfile: Codable {
         public let sources: [TempSource]
         /// When true and GPU has no data, show the CPU temperature as "≈CPU".
         public let fallbackToCpu: Bool?
+        /// How long an invalid current source keeps its last value before
+        /// switching (docs/HARDWARE.md §1); default 10 when absent.
+        public let holdSeconds: Double?
+
+        public init(sources: [TempSource], fallbackToCpu: Bool? = nil, holdSeconds: Double? = nil) {
+            self.sources = sources
+            self.fallbackToCpu = fallbackToCpu
+            self.holdSeconds = holdSeconds
+        }
     }
 
     /// One entry of the system-power fallback chain, priority order.

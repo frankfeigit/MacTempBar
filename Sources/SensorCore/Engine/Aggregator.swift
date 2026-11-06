@@ -16,9 +16,11 @@ public struct SensorReading {
 
 /// Turns raw readings into smoothed display metrics (docs/HARDWARE.md §1).
 ///
-/// Temperature sources are re-chosen **every sample** (M4 keys are only
-/// intermittently valid): the first source with ≥1 valid reading this sample
-/// wins; with none, the last valid value is held for up to `holdInterval`.
+/// Temperature sources follow the §1 (2026-11-05) switching rules: the active
+/// source keeps its value while invalid but within `holdSeconds` (no flapping
+/// across sources with a few degrees of offset); only after the hold expires
+/// does the next source take over, and an earlier source switches back the
+/// moment it becomes valid again.
 /// Use from Sampler's serial context only (internal mutable state).
 public final class Aggregator {
     public struct TemperatureResult {
@@ -66,16 +68,50 @@ public final class Aggregator {
     private func sampleMetric(_ metric: MachineProfile.TempMetric, byKey: [String: SensorReading],
                               hid: [(name: String, celsius: Double)], date: Date,
                               state: TempState) -> TemperatureResult? {
-        for source in metric.sources {
-            let values = validValues(for: source, byKey: byKey, hid: hid, state: state)
-            guard let raw = Self.aggregate(values, mode: source.aggregate) else { continue }
-            let smoothed = Self.smooth(previous: state.ema, raw, alpha: alpha)
-            state.ema = smoothed
-            state.held = (smoothed, source.label, date)
-            return TemperatureResult(valueC: smoothed, label: source.label)
+        if state.sources.count != metric.sources.count {
+            state.sources = Array(repeating: TempState.SourceState(), count: metric.sources.count)
+            state.active = nil
         }
-        guard let held = state.held, date.timeIntervalSince(held.date) <= holdInterval else { return nil }
-        return TemperatureResult(valueC: held.value, label: held.label)
+        let hold = metric.holdSeconds ?? holdInterval
+
+        // Aggregate every source each sample so an earlier source that
+        // recovers can be switched back to immediately (§1 rule 3).
+        var raws: [Int: Double] = [:]
+        for (index, source) in metric.sources.enumerated() {
+            let values = validValues(for: source, byKey: byKey, hid: hid, state: state)
+            if let raw = Self.aggregate(values, mode: source.aggregate) { raws[index] = raw }
+        }
+        func freshHold(_ index: Int) -> Bool {
+            guard let last = state.sources[index].lastValid else { return false }
+            return date.timeIntervalSince(last.date) <= hold
+        }
+        func use(_ index: Int, raw: Double?) -> TemperatureResult {
+            var sourceState = state.sources[index]
+            if let raw {
+                sourceState.ema = Self.smooth(previous: sourceState.ema, raw, alpha: alpha)
+                sourceState.lastValid = (sourceState.ema!, date)
+                state.sources[index] = sourceState
+            }
+            state.active = index
+            return TemperatureResult(valueC: sourceState.lastValid!.value,
+                                     label: metric.sources[index].label)
+        }
+
+        let earliestValid = raws.keys.min()
+        // §1 rule 2: an invalid-but-still-held active source keeps its value;
+        // only an earlier source recovering may take over (rule 3, switch back).
+        if let active = state.active, active < metric.sources.count,
+           raws[active] == nil, freshHold(active) {
+            if let earliestValid, earliestValid < active { return use(earliestValid, raw: raws[earliestValid]) }
+            return use(active, raw: nil)
+        }
+        if let earliestValid { return use(earliestValid, raw: raws[earliestValid]) }
+        // All invalid: fall back to any source still inside its hold window.
+        if let index = (0 ..< metric.sources.count).first(where: { freshHold($0) }) {
+            return use(index, raw: nil)
+        }
+        state.active = nil
+        return nil
     }
 
     /// Readings of one source that pass §1 filtering; stale keys are excluded.
@@ -155,8 +191,13 @@ public final class Aggregator {
     // MARK: - State
 
     private final class TempState {
-        var ema: Double?
-        var held: (value: Double, label: String, date: Date)?
+        struct SourceState {
+            var ema: Double?
+            var lastValid: (value: Double, date: Date)?
+        }
+        var sources: [SourceState] = []
+        /// Index of the source used by the previous sample (§1 switching).
+        var active: Int?
         let tracker: StaleTracker
         init(staleSampleLimit: Int) { tracker = StaleTracker(limit: staleSampleLimit) }
     }

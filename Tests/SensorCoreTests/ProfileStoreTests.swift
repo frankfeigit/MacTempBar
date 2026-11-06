@@ -74,6 +74,8 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertEqual(m4pro.cpuTemp.sources[1].kind, .hid)
         XCTAssertEqual(m4pro.cpuTemp.sources[1].namePattern, "tdie")
         XCTAssertEqual(m4pro.gpuTemp.fallbackToCpu, false)
+        XCTAssertEqual(m4pro.gpuTemp.holdSeconds, 30, "GPU hold covers the 9 s Tg dropout")
+        XCTAssertEqual(m4pro.cpuTemp.holdSeconds, 10)
         XCTAssertEqual(m4pro.systemPower.map(\.kind), [.smc, .battery, .ioreport])
         XCTAssertEqual(m4pro.systemPower[2].scope, "SoC")
         XCTAssertEqual(m4pro.details?.first?.field, "cpu")

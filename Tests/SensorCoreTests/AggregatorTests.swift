@@ -22,8 +22,9 @@ final class AggregatorTests: XCTestCase {
     }
 
     private func metric(_ sources: [MachineProfile.TempSource],
-                        fallback: Bool = false) -> MachineProfile.TempMetric {
-        MachineProfile.TempMetric(sources: sources, fallbackToCpu: fallback)
+                        fallback: Bool = false,
+                        holdSeconds: Double? = nil) -> MachineProfile.TempMetric {
+        MachineProfile.TempMetric(sources: sources, fallbackToCpu: fallback, holdSeconds: holdSeconds)
     }
 
     private let t0 = Date(timeIntervalSince1970: 1_700_000_000)
@@ -166,6 +167,35 @@ final class AggregatorTests: XCTestCase {
             at: t0
         ).cpu
         XCTAssertEqual(result?.valueC, 54, "avg(max(tdie1)=48, tdie2=60)")
+    }
+
+    // MARK: - §1 hold-before-fallback source switching (2026-11-05 revision)
+
+    func testHoldsActiveSourceThenSwitchesAndSwitchesBack() {
+        let aggregator = Aggregator(alpha: 1.0)  // exact values
+        let gpu = metric([smcSource(["G1"], .avg, label: "GPU"),
+                          smcSource(["G2"], .avg, label: "GPU (nearby sensor)")], holdSeconds: 30)
+        func sampleG1(_ g1: Double?, _ g2: Double, at date: Date) -> Aggregator.TemperatureResult? {
+            aggregator.sample(cpu: metric([]), gpu: gpu, smc: [reading("G1", g1), reading("G2", g2)],
+                              hid: [], at: date).gpu
+        }
+        // t0: both valid ⇒ primary active.
+        var result = sampleG1(60, 62, at: t0)
+        XCTAssertEqual(result?.label, "GPU")
+        XCTAssertEqual(result?.valueC, 60)
+        // t0+20: primary invalid but within holdSeconds ⇒ old value + label,
+        // no switch even though the secondary source is valid.
+        result = sampleG1(nil, 62, at: t0.addingTimeInterval(20))
+        XCTAssertEqual(result?.label, "GPU")
+        XCTAssertEqual(result?.valueC, 60)
+        // t0+31: beyond hold ⇒ switch to the nearby sensor.
+        result = sampleG1(nil, 63, at: t0.addingTimeInterval(31))
+        XCTAssertEqual(result?.label, "GPU (nearby sensor)")
+        XCTAssertEqual(result?.valueC, 63)
+        // Primary valid again ⇒ switch back immediately (§1 rule 3).
+        result = sampleG1(61, 63, at: t0.addingTimeInterval(32))
+        XCTAssertEqual(result?.label, "GPU")
+        XCTAssertEqual(result?.valueC, 61)
     }
 
     func testGPUFallbackToCpuLabel() {
