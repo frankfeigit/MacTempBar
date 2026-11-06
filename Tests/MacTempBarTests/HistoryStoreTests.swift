@@ -9,8 +9,20 @@ import SensorCore
 /// instead of drawing a straight line across the sleep window.
 @MainActor
 final class HistoryStoreTests: XCTestCase {
-    private func snapshot(power: Double?) -> Snapshot {
-        Snapshot(date: Date(), cpuTemp: 50, cpuSource: "CPU", gpuTemp: 48, gpuSource: "GPU",
+    /// A 60 s wall-clock gap between two recorded snapshots must split the
+    /// series into two segments (sleep gap visible in the sparkline).
+    func testSixtySecondGapSplitsSeriesInTwo() {
+        let store = HistoryStore()
+        let t = Date(timeIntervalSince1970: 1_700_000_000)
+        store.record(snapshot(power: 10, at: t))
+        store.record(snapshot(power: 11, at: t.addingTimeInterval(60)))
+        let power = store.series(AppSettings()).first { $0.id == "power" }!
+        let segments = SparklineView.segments(from: power.points, interval: power.interval)
+        XCTAssertEqual(segments.count, 2)
+    }
+
+    private func snapshot(power: Double?, at date: Date = Date()) -> Snapshot {
+        Snapshot(date: date, cpuTemp: 50, cpuSource: "CPU", gpuTemp: 48, gpuSource: "GPU",
                  systemPowerW: power, powerSource: nil, fans: [], details: [])
     }
 

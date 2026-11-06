@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 import SensorCore
 
@@ -79,8 +80,20 @@ final class HistoryStore: ObservableObject {
     /// instead of connecting the pre-sleep and post-wake points.
     private var paused = false
 
+    /// Lifecycle trace shared with the controller (sleep-gap diagnosis).
+    private var lifecycleLog: Logger {
+        Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.frank.mactempbar", category: "lifecycle")
+    }
+
     func record(_ snapshot: Snapshot) {
         guard !paused else { return }
+        let epoch = String(format: "%.3f", snapshot.date.timeIntervalSince1970)
+        if let last = snapshots.last {
+            let delta = String(format: "%.3f", snapshot.date.timeIntervalSince(last.date))
+            lifecycleLog.log("record date \(epoch, privacy: .public) delta \(delta, privacy: .public)s")
+        } else {
+            lifecycleLog.log("record date \(epoch, privacy: .public) first")
+        }
         append(snapshot)
     }
 

@@ -1,5 +1,6 @@
 import AppKit
 import Combine
+import os
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -80,6 +81,10 @@ final class StatusItemController: NSObject {
 
     // MARK: - Sleep & screen lock (T2.7)
 
+    /// Lifecycle trace for diagnosing sleep gaps: `log stream --category lifecycle`.
+    let lifecycleLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.frank.mactempbar",
+                              category: "lifecycle")
+
     private var samplingPaused = false
     private var resumeTask: Task<Void, Never>?
 
@@ -88,6 +93,7 @@ final class StatusItemController: NSObject {
     func pauseSampling() {
         guard !samplingPaused else { return }
         samplingPaused = true
+        lifecycleLog.log("pauseSampling")
         resumeTask?.cancel()
         history.setPaused(true)
         Task { await sampler.stop() }
@@ -103,6 +109,7 @@ final class StatusItemController: NSObject {
             try? await Task.sleep(nanoseconds: 2_000_000_000)
             guard let self, !Task.isCancelled, self.samplingPaused else { return }
             self.samplingPaused = false
+            self.lifecycleLog.log("resumeSampling after wake/unlock")
             self.history.setPaused(false) // records the sleep gap
             await self.sampler.restart()
         }

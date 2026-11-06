@@ -47,12 +47,13 @@ final class SparklineViewTests: XCTestCase {
         XCTAssertEqual(SparklineView.segments(from: points, interval: 2).count, 2)
     }
 
-    /// A single point cannot draw a line and is dropped.
-    func testSingleTrailingPointIsDropped() {
+    /// A single point is its own (invisible) segment, not glued to the run
+    /// before it.
+    func testSingleTrailingPointIsItsOwnSegment() {
         var points = run(count: 3, offset: 0)
         points += run(count: 1, offset: 90)
         let segments = SparklineView.segments(from: points, interval: 2)
-        XCTAssertEqual(segments.count, 1)
+        XCTAssertEqual(segments.map(\.count), [3, 1])
     }
 }
 

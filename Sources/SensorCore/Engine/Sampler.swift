@@ -22,11 +22,14 @@ public actor Sampler {
     private var interval: TimeInterval
     private var detailed = false
 
-    private var smc: SMCClient?
-    private var ioreport: IOReportEnergySource?
-    private var lastIOReport: (cpu: Double?, gpu: Double?, ane: Double?)?
+    // Module-internal (not private): read by the Sampler+Details extension.
+    var smc: SMCClient?
+    var ioreport: IOReportEnergySource?
+    var lastIOReport: (cpu: Double?, gpu: Double?, ane: Double?)?
     private var config: Config?
     private var task: Task<Void, Never>?
+    /// Wall-clock time of the previous sample; drives the sleep-gap guard.
+    private var lastSampleDate: Date?
 
     // AsyncStream is thread-safe; the compiler does not infer its Sendability.
     nonisolated(unsafe) private let stream: AsyncStream<Snapshot>
@@ -62,6 +65,7 @@ public actor Sampler {
         smc = nil
         ioreport = nil
         lastIOReport = nil
+        lastSampleDate = nil
     }
 
     /// T2.7 sleep/wake: close and reopen the hardware, then sample again.
@@ -120,8 +124,30 @@ public actor Sampler {
         while !Task.isCancelled {
             try? await Task.sleep(nanoseconds: UInt64(interval * 1_000_000_000))
             guard !Task.isCancelled else { break }
+            if wakeGapDetected() { continuation.yield(gapSnapshot()) }
             continuation.yield(sampleNow())
         }
+    }
+
+    /// Sleep-gap guard (T2.7): `willSleepNotification` is unreliable during
+    /// DarkWake, so a wall-clock gap of more than 3 × the interval also means
+    /// "the machine slept". The first sample after such a gap is treated as
+    /// the first one after wake: the IOReport baseline is rebuilt (sleep
+    /// energy must never show up as a spike) and a gap point is recorded.
+    private func wakeGapDetected() -> Bool {
+        let now = Date()
+        defer { lastSampleDate = now }
+        guard let last = lastSampleDate, now.timeIntervalSince(last) > 3 * interval
+        else { return false }
+        _ = ioreport?.sampleWatts() // first call after a gap: baseline only
+        lastIOReport = nil
+        return true
+    }
+
+    /// All-nil snapshot: splits every sparkline instead of bridging the gap.
+    private func gapSnapshot() -> Snapshot {
+        Snapshot(date: Date(), cpuTemp: nil, cpuSource: nil, gpuTemp: nil, gpuSource: nil,
+                 systemPowerW: nil, powerSource: nil, fans: [], details: [])
     }
 
     // MARK: - Wiring
@@ -236,63 +262,5 @@ public actor Sampler {
 
     // MARK: - Fans & details
 
-    /// `FNum` + `F{n}Ac`/`F{n}Mn`/`F{n}Mx`; 0 rpm is a valid parked fan (§1).
-    private func readFans(smc client: SMCClient) -> [FanReading] {
-        guard let count = client.read("FNum")?.value.map({ Int($0.rounded()) }), count > 0 else { return [] }
-        var fans: [FanReading] = []
-        for index in 0 ..< count {
-            guard let rpm = client.read("F\(index)Ac")?.value,
-                  Aggregator.isPlausibleFanRPM(rpm) else { continue }
-            func limit(_ suffix: String) -> Double? {
-                guard let value = client.read("F\(index)\(suffix)")?.value,
-                      Aggregator.isPlausibleFanRPM(value) else { return nil }
-                return value
-            }
-            fans.append(FanReading(index: index, rpm: rpm, min: limit("Mn"), max: limit("Mx")))
-        }
-        return fans
-    }
-
-    private func readDetails(_ details: [MachineProfile.Detail],
-                             hid: [(name: String, celsius: Double)]) -> [DetailReading] {
-        var values: [DetailReading] = []
-        for detail in details {
-            guard let value = detailValue(detail, hid: hid), isPlausible(value, unit: detail.unit)
-            else { continue }
-            values.append(DetailReading(label: detail.label, value: value, unit: detail.unit))
-        }
-        return values
-    }
-
-    private func detailValue(_ detail: MachineProfile.Detail,
-                             hid: [(name: String, celsius: Double)]) -> Double? {
-        switch detail.kind {
-        case .smc:
-            guard let key = detail.key else { return nil }
-            return smc?.read(key)?.value
-        case .hid:
-            guard let pattern = detail.namePattern else { return nil }
-            let values = hid.filter { $0.name.contains(pattern) }
-                .map(\.celsius).filter(Aggregator.isPlausibleTemperature)
-            guard let mode = detail.aggregate else { return values.max() }
-            return Aggregator.aggregate(values, mode: mode)
-        case .ioreport:
-            switch detail.field {
-            case "cpu": return lastIOReport?.cpu
-            case "gpu": return lastIOReport?.gpu
-            case "ane": return lastIOReport?.ane
-            default: return nil
-            }
-        case .battery:
-            return nil // no profile defines a battery detail today
-        }
-    }
-
-    private func isPlausible(_ value: Double, unit: String) -> Bool {
-        switch unit {
-        case "W": return Aggregator.isPlausiblePower(value)
-        case "C": return Aggregator.isPlausibleTemperature(value)
-        default: return value.isFinite
-        }
-    }
+    /// Readers live in `Sampler+Details.swift` (file-size limit).
 }

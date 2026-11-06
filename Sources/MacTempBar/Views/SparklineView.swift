@@ -55,8 +55,9 @@ struct SparklineView: View {
     }
 
     /// Maximal runs of consecutive readable points; a run ends at a `nil`
-    /// value or when the timestamp gap exceeds 2.5 × `interval`. Runs of a
-    /// single point cannot draw a line and are dropped.
+    /// value or when the timestamp gap exceeds 2.5 × `interval`. Single-point
+    /// runs are kept: they draw nothing on their own, but keep the split
+    /// count honest (a 60 s gap between two points ⇒ two segments).
     static func segments(from points: [SparkPoint],
                          interval: TimeInterval) -> [[DateValue]] {
         var segments: [[DateValue]] = []
@@ -64,15 +65,15 @@ struct SparklineView: View {
         for point in points {
             let breaks = point.value == nil
                 || (current.last.map { point.date.timeIntervalSince($0.date) > 2.5 * interval } ?? false)
-            if breaks {
-                if current.count >= 2 { segments.append(current) }
+            if breaks, !current.isEmpty {
+                segments.append(current)
                 current = []
             }
             if let value = point.value {
                 current.append(DateValue(date: point.date, value: value))
             }
         }
-        if current.count >= 2 { segments.append(current) }
+        if !current.isEmpty { segments.append(current) }
         return segments
     }
 
