@@ -24,11 +24,20 @@ struct MetricSeries: Identifiable {
     var minValue: Double? { points.compactMap(\.value).min() }
     var maxValue: Double? { points.compactMap(\.value).max() }
 
-    /// Fixed x-axis: "now − 10 minutes" … "now"; older points clip away.
+    /// X-axis: "now − 10 minutes" … "now", but the left edge grows out from
+    /// the first sample so a freshly started app is not squeezed into a
+    /// narrow strip on the right. `nil` without points (no scale set).
     static let windowSeconds: TimeInterval = 600
+    /// Single point: widen to 1 minute so the range never has zero width.
+    static let singlePointSeconds: TimeInterval = 60
     let now: Date
-    var xDomain: ClosedRange<Date> {
-        now.addingTimeInterval(-Self.windowSeconds) ... now
+    var xDomain: ClosedRange<Date>? {
+        guard let first = points.first else { return nil }
+        if points.count == 1 {
+            return first.date.addingTimeInterval(-Self.singlePointSeconds) ... now
+        }
+        let earliest = max(now.addingTimeInterval(-Self.windowSeconds), first.date)
+        return earliest ... now
     }
 
     /// Chart y-domain: window [min, max] with 10 % headroom top and bottom;

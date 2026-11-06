@@ -56,6 +56,42 @@ final class SparklineViewTests: XCTestCase {
     }
 }
 
+/// X-axis range: grows out from the first sample, capped at 10 minutes.
+final class MetricSeriesXDomainTests: XCTestCase {
+    private let now = Date(timeIntervalSince1970: 1_700_000_000)
+
+    private func series(_ ages: [TimeInterval]) -> MetricSeries {
+        MetricSeries(id: "cpuTemp", title: "CPU", unit: "°C",
+                     points: ages.map { SparkPoint(date: now.addingTimeInterval(-$0), value: 50) },
+                     minSpan: 2, interval: 2, now: now)
+    }
+
+    func testNoDataHasNoRange() {
+        XCTAssertNil(series([]).xDomain)
+    }
+
+    /// 2 minutes of data: the left edge sits on the first sample.
+    func testRangeStartsAtFirstSampleWhenYoung() {
+        let domain = series([120, 118, 116]).xDomain
+        XCTAssertEqual(domain?.lowerBound, now.addingTimeInterval(-120))
+        XCTAssertEqual(domain?.upperBound, now)
+    }
+
+    /// 15 minutes of data: capped at "now − 10 minutes".
+    func testRangeCapsAtTenMinutes() {
+        let domain = series([900, 600, 120]).xDomain
+        XCTAssertEqual(domain?.lowerBound, now.addingTimeInterval(-600))
+        XCTAssertEqual(domain?.upperBound, now)
+    }
+
+    /// One point: widen to 1 minute so the width is never 0.
+    func testSinglePointWidensToOneMinute() {
+        let domain = series([30]).xDomain
+        XCTAssertEqual(domain?.lowerBound, now.addingTimeInterval(-90)) // 30 + 60
+        XCTAssertEqual(domain?.upperBound, now)
+    }
+}
+
 /// Menu-bar title format: `CPU 54° GPU 51° 10W FAN 0`, prefixes never
 /// localized, hidden items leave no stray spaces.
 @MainActor

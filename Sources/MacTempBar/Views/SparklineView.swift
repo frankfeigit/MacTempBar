@@ -3,7 +3,8 @@ import SwiftUI
 
 /// Mini line chart for one metric, shown inline on its metric row: no axis
 /// text, the window's min–max in small type below the chart. The x-axis is
-/// the snapshot timestamps, fixed to the last 10 minutes. A line breaks at
+/// the snapshot timestamps, spanning the last 10 minutes but starting at the
+/// first sample when there is less data. A line breaks at
 /// `nil` samples and wherever two neighbours are more than 2.5 × the
 /// sampling interval apart — sleep, screen lock and stalls all leave a gap.
 struct SparklineView: View {
@@ -21,9 +22,8 @@ struct SparklineView: View {
     }
 
     /// The line plot with the padded [min, max] y-domain applied.
-    @ViewBuilder
     private var chart: some View {
-        let plot = Chart {
+        Chart {
             ForEach(Array(Self.segments(from: series.points, interval: series.interval).enumerated()), id: \.offset) { _, segment in
                 ForEach(segment, id: \.date) { point in
                     LineMark(x: .value("时间", point.date), y: .value(series.title, point.value))
@@ -32,13 +32,25 @@ struct SparklineView: View {
                 }
             }
         }
-        .chartXScale(domain: series.xDomain)
         .chartXAxis(.hidden)
         .chartYAxis(.hidden)
-        if let domain = series.yDomain {
-            plot.chartYScale(domain: domain)
-        } else {
-            plot
+        .modifier(Self.XScale(xDomain: series.xDomain))
+        .modifier(Self.YScale(yDomain: series.yDomain))
+    }
+
+    /// Scales applied only when a domain exists; the x left edge grows out
+    /// from the first sample (see `MetricSeries.xDomain`).
+    private struct XScale: ViewModifier {
+        let xDomain: ClosedRange<Date>?
+        @ViewBuilder func body(content: Content) -> some View {
+            if let xDomain { content.chartXScale(domain: xDomain) } else { content }
+        }
+    }
+
+    private struct YScale: ViewModifier {
+        let yDomain: ClosedRange<Double>?
+        @ViewBuilder func body(content: Content) -> some View {
+            if let yDomain { content.chartYScale(domain: yDomain) } else { content }
         }
     }
 
