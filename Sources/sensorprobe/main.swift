@@ -22,6 +22,8 @@ case "version":
     printVersionInfo()
 case "load":
     runLoad(Array(arguments.dropFirst()))
+case "live":
+    runLive(Array(arguments.dropFirst()))
 case "dump":
     runDump(Array(arguments.dropFirst()))
 case "watch":

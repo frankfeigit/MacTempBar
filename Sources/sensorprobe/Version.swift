@@ -14,6 +14,7 @@ commands:
   battery    battery telemetry
   dump       export all sources as JSON (--out <file.json>)
   load       generate test load (load <cpu|gpu> <seconds>)
+  live       print Sampler summary every 2 s (live [seconds])
   watch      print SMC key values every second (watch <KEY...>)
   diff       keys changed >3 between two dumps (<idle.json> <load.json>)
   version    build info of this executable
