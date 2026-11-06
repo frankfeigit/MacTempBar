@@ -1,0 +1,39 @@
+{
+  "id": "intel-mbp13",
+  "description": "MacBook Pro 13\" 2020 (two Thunderbolt ports), Intel Core i5-8257U, Iris Plus 645. Based on H1 fixtures 2026-11-05.",
+  "match": { "arch": "x86_64", "hwModel": ["MacBookPro16,3"] },
+
+  "cpuTemp": {
+    "sources": [
+      { "kind": "smc", "keys": ["TCXC"], "aggregate": "max", "label": "CPU PECI" },
+      { "kind": "smc", "keys": ["TC1C", "TC2C", "TC3C", "TC4C"], "aggregate": "avg", "label": "CPU cores" }
+    ]
+  },
+
+  "gpuTemp": {
+    "sources": [
+      { "kind": "smc", "keys": ["TCGC"], "aggregate": "max", "label": "Iris Plus (PECI)" }
+    ],
+    "fallbackToCpu": true
+  },
+
+  "systemPower": [
+    { "kind": "smc", "key": "PSTR", "scope": "system" },
+    { "kind": "smc", "key": "PDTR", "scope": "system" },
+    { "kind": "battery", "field": "vi", "scope": "system" },
+    { "kind": "smc", "key": "PCPT", "scope": "CPU only" }
+  ],
+
+  "fans": { "kind": "smc" },
+
+  "details": [
+    { "kind": "smc", "key": "PCPT", "label": "CPU package power", "unit": "W" },
+    { "kind": "smc", "key": "PCPC", "label": "CPU cores power", "unit": "W" },
+    { "kind": "smc", "key": "PCPG", "label": "iGPU power", "unit": "W" },
+    { "kind": "smc", "key": "TC1C", "label": "Core 1", "unit": "C" },
+    { "kind": "smc", "key": "TC2C", "label": "Core 2", "unit": "C" },
+    { "kind": "smc", "key": "TC3C", "label": "Core 3", "unit": "C" },
+    { "kind": "smc", "key": "TC4C", "label": "Core 4", "unit": "C" },
+    { "kind": "smc", "key": "TC0P", "label": "CPU proximity", "unit": "C" }
+  ]
+}

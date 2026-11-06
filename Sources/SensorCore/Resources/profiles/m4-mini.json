@@ -1,0 +1,47 @@
+{
+  "id": "m4-mini",
+  "description": "Mac mini M4 (10-core CPU: 4P + 6E), no physical battery. Based on H1 fixtures 2026-11-05. Same structure as m4pro-mbp: only 'base' keys are listed; derived keys (base + constant offset, e.g. Tp01 = Tp00 + 8.8) and third-in-group keys are excluded. Tp3*/Te0U-Te0X form a separate pair group whose meaning is unclear and are excluded.",
+  "match": { "arch": "arm64", "hwModel": ["Mac16,10"] },
+
+  "cpuTemp": {
+    "sources": [
+      {
+        "kind": "smc",
+        "keys": [
+          "Tp00", "Tp04", "Tp08", "Tp0C", "Tp0U", "Tp0X", "Tp0a", "Tp0d", "Tp1A", "Tp1E", "Tp1Q",
+          "Te04", "Te08", "Te0G", "Te0R"
+        ],
+        "aggregate": "avg",
+        "label": "CPU (P + E cores)"
+      },
+      { "kind": "hid", "namePattern": "tdie", "aggregate": "avg", "label": "SoC die (HID)" }
+    ]
+  },
+
+  "gpuTemp": {
+    "sources": [
+      {
+        "kind": "smc",
+        "keys": ["Tg0C", "Tg0G", "Tg0K", "Tg0O", "Tg0U", "Tg0X", "Tg0d", "Tg0j", "Tg0m"],
+        "aggregate": "avg",
+        "label": "GPU"
+      }
+    ],
+    "fallbackToCpu": false
+  },
+
+  "systemPower": [
+    { "kind": "smc", "key": "PSTR", "scope": "system" },
+    { "kind": "battery", "field": "systemLoad", "scope": "system" },
+    { "kind": "ioreport", "field": "soc", "scope": "SoC" }
+  ],
+
+  "fans": { "kind": "smc" },
+
+  "details": [
+    { "kind": "ioreport", "field": "cpu", "label": "CPU power", "unit": "W" },
+    { "kind": "ioreport", "field": "gpu", "label": "GPU power", "unit": "W" },
+    { "kind": "ioreport", "field": "ane", "label": "ANE power", "unit": "W" },
+    { "kind": "hid", "namePattern": "tdie", "aggregate": "max", "label": "SoC die max (HID)", "unit": "C" }
+  ]
+}

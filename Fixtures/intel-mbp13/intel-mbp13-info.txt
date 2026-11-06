@@ -1,0 +1,6 @@
+hw.model:       MacBookPro16,3
+cpu:            Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz
+apple silicon:  no
+ncpu:           8
+perf cores:     8
+macOS:          15.8.1

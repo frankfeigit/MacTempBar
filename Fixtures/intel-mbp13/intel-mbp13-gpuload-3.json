@@ -1,0 +1,6002 @@
+{
+  "battery" : {
+    "amperageA" : 0,
+    "batteryInstalled" : true,
+    "chargeState" : "idle",
+    "externalConnected" : true,
+    "hasTelemetry" : true,
+    "systemLoadW" : 30.382,
+    "systemPowerInW" : 30.382,
+    "voltageV" : 12.597
+  },
+  "hid" : [
+
+  ],
+  "machine" : {
+    "cpuBrand" : "Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz",
+    "hwModel" : "MacBookPro16,3",
+    "isAppleSilicon" : false,
+    "macosVersion" : "15.8.1",
+    "ncpu" : 8,
+    "perfCoreCount" : 8
+  },
+  "smc" : [
+    {
+      "hex" : "00 00 03 7E",
+      "key" : "#KEY",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 894
+    },
+    {
+      "hex" : "FF",
+      "key" : "AC-B",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "00",
+      "key" : "AC-C",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "",
+      "key" : "AC-E",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "AC-F",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 39",
+      "key" : "AC-I",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 57
+    },
+    {
+      "hex" : "00 00",
+      "key" : "AC-J",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "01 01",
+      "key" : "AC-M",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "02",
+      "key" : "AC-N",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 2
+    },
+    {
+      "hex" : "00",
+      "key" : "AC-P",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "AC-Q",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "AC-R",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "AC-S",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00",
+      "key" : "AC-T",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "AC-U",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "AC-W",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "",
+      "key" : "AC-X",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 00",
+      "key" : "AC-s",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "AC-t",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "1E",
+      "key" : "ACCF",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 30
+    },
+    {
+      "hex" : "00",
+      "key" : "ACCP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "0B 58",
+      "key" : "ACDI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2904
+    },
+    {
+      "hex" : "01",
+      "key" : "ACEN",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "01",
+      "key" : "ACFP",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "0B 58",
+      "key" : "ACIC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2904
+    },
+    {
+      "hex" : "",
+      "key" : "ACKG",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00",
+      "key" : "ACKL",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "",
+      "key" : "ACKR",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 00",
+      "key" : "ACKS",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "0B 80",
+      "key" : "ACLM",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2944
+    },
+    {
+      "hex" : "00 00 E2 E0",
+      "key" : "ACPW",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 58080
+    },
+    {
+      "hex" : "57 03 00 00",
+      "key" : "ACSt",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "04",
+      "key" : "ACTL",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 4
+    },
+    {
+      "hex" : "01",
+      "key" : "ACVM",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00",
+      "key" : "ACVS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "ADBA",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "02 E0",
+      "key" : "ADC0",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 736
+    },
+    {
+      "hex" : "0E 6E",
+      "key" : "ADC1",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 3694
+    },
+    {
+      "hex" : "00 09",
+      "key" : "ADC2",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 9
+    },
+    {
+      "hex" : "05 29",
+      "key" : "ADC3",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1321
+    },
+    {
+      "hex" : "0E 19",
+      "key" : "ADC4",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 3609
+    },
+    {
+      "hex" : "00 01",
+      "key" : "ADC5",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1
+    },
+    {
+      "hex" : "00 00",
+      "key" : "ADC6",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "ADC7",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 07",
+      "key" : "ADC8",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 7
+    },
+    {
+      "hex" : "00 07",
+      "key" : "ADC9",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 7
+    },
+    {
+      "hex" : "00 00 00 90",
+      "key" : "ADCE",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 144
+    },
+    {
+      "hex" : "00 07",
+      "key" : "ADCa",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 7
+    },
+    {
+      "hex" : "00 07",
+      "key" : "ADCb",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 7
+    },
+    {
+      "hex" : "00 07",
+      "key" : "ADCc",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 7
+    },
+    {
+      "hex" : "00 06",
+      "key" : "ADCd",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 6
+    },
+    {
+      "hex" : "00 06",
+      "key" : "ADCe",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 6
+    },
+    {
+      "hex" : "00 06",
+      "key" : "ADCf",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 6
+    },
+    {
+      "hex" : "00 08",
+      "key" : "ADCg",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 8
+    },
+    {
+      "hex" : "00 07",
+      "key" : "ADCh",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 7
+    },
+    {
+      "hex" : "00 08",
+      "key" : "ADCi",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 8
+    },
+    {
+      "hex" : "08 94",
+      "key" : "ADCj",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2196
+    },
+    {
+      "hex" : "0B AC",
+      "key" : "ADCk",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2988
+    },
+    {
+      "hex" : "0B 02",
+      "key" : "ADCl",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2818
+    },
+    {
+      "hex" : "00 09",
+      "key" : "ADCm",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 9
+    },
+    {
+      "hex" : "00 06",
+      "key" : "ADCn",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 6
+    },
+    {
+      "hex" : "02",
+      "key" : "ANWP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 2
+    },
+    {
+      "hex" : "",
+      "key" : "AOPc",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "AOPe",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "01 00",
+      "key" : "AOPs",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 256
+    },
+    {
+      "hex" : "",
+      "key" : "AOPt",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 00 00",
+      "key" : "ARSD",
+      "size" : 3,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00",
+      "key" : "ARSP",
+      "size" : 3,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "",
+      "key" : "ATC0",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "ATC1",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "ATP0",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "ATP1",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "07 3C",
+      "key" : "AUDC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1852
+    },
+    {
+      "hex" : "FF",
+      "key" : "AUDS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 255
+    },
+    {
+      "hex" : "00",
+      "key" : "AUPO",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "B0AC",
+      "size" : 2,
+      "type" : "si16",
+      "value" : 0
+    },
+    {
+      "hex" : "01 10 05 00 00 00 FF FF",
+      "key" : "B0AG",
+      "size" : 8,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 80",
+      "key" : "B0AP",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : -0
+    },
+    {
+      "hex" : "31 36",
+      "key" : "B0AV",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 12598
+    },
+    {
+      "hex" : "FF FF",
+      "key" : "B0Al",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 65535
+    },
+    {
+      "hex" : "10",
+      "key" : "B0Am",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 16
+    },
+    {
+      "hex" : "00",
+      "key" : "B0Ar",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "B0As",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "09 60",
+      "key" : "B0At",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2400
+    },
+    {
+      "hex" : "09 60",
+      "key" : "B0Au",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2400
+    },
+    {
+      "hex" : "11",
+      "key" : "B0BI",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "24 00",
+      "key" : "B0CI",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 95",
+      "key" : "B0CT",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 149
+    },
+    {
+      "hex" : "EF 13",
+      "key" : "B0DC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 61203
+    },
+    {
+      "hex" : "10 C9",
+      "key" : "B0FC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 4297
+    },
+    {
+      "hex" : "01 02 B8 25 00 00 00 00",
+      "key" : "B0FG",
+      "size" : 8,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01 02 F8 7F 00 00 00 00",
+      "key" : "B0FH",
+      "size" : 8,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "E0 40",
+      "key" : "B0FI",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00",
+      "key" : "B0IV",
+      "size" : 2,
+      "type" : "si16",
+      "value" : 0
+    },
+    {
+      "hex" : "7F FF",
+      "key" : "B0LI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 32767
+    },
+    {
+      "hex" : "11 00",
+      "key" : "B0MI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 4352
+    },
+    {
+      "hex" : "E4 43",
+      "key" : "B0OS",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00",
+      "key" : "B0PS",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 A5 00 90 00 AC 00 A8 00 DA 00 A4 00 A9 00 C6 00 DD 00 FD 01 08 01 2A 01 A9 02 8F 03 ED",
+      "key" : "B0R1",
+      "size" : 32,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 55 00 89 00 79 00 8D 00 8A 00 BF 00 92 00 95 00 A7 00 B8 00 D6 00 DD 00 F6 01 66 02 37 03 70",
+      "key" : "B0R2",
+      "size" : 32,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 55 00 98 00 8A 00 A3 00 9F 00 D0 00 9D 00 A0 00 B4 00 C6 00 DC 00 E2 00 FD 01 7B 02 2E 03 41",
+      "key" : "B0R3",
+      "size" : 32,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "85 00",
+      "key" : "B0RC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 34048
+    },
+    {
+      "hex" : "00 00",
+      "key" : "B0RI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "10 C9",
+      "key" : "B0RM",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 4297
+    },
+    {
+      "hex" : "00 85",
+      "key" : "B0RS",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 133
+    },
+    {
+      "hex" : "31 B0",
+      "key" : "B0RV",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 12720
+    },
+    {
+      "hex" : "40 E0",
+      "key" : "B0St",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "FF FF",
+      "key" : "B0TE",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 65535
+    },
+    {
+      "hex" : "FF FF",
+      "key" : "B0TF",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 65535
+    },
+    {
+      "hex" : "00",
+      "key" : "BALG",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 43 E4 00 10 4C 00 00 02",
+      "key" : "BAST",
+      "size" : 16,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "BATP",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00",
+      "key" : "BBAD",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "2E",
+      "key" : "BBIF",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 46
+    },
+    {
+      "hex" : "01",
+      "key" : "BBIN",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "10 67",
+      "key" : "BC1V",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 4199
+    },
+    {
+      "hex" : "10 68",
+      "key" : "BC2V",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 4200
+    },
+    {
+      "hex" : "10 67",
+      "key" : "BC3V",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 4199
+    },
+    {
+      "hex" : "00",
+      "key" : "BCF0",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00",
+      "key" : "BCFO",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "BCFP",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "BCFR",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "64",
+      "key" : "BCLM",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 100
+    },
+    {
+      "hex" : "10 68",
+      "key" : "BCMV",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 4200
+    },
+    {
+      "hex" : "10 67",
+      "key" : "BCMW",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 4199
+    },
+    {
+      "hex" : "00 00",
+      "key" : "BCTB",
+      "size" : 2,
+      "type" : "si16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "BCTC",
+      "size" : 2,
+      "type" : "si16",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "BCTF",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 80 3F",
+      "key" : "BCTL",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 1
+    },
+    {
+      "hex" : "4E AC C1 41",
+      "key" : "BCTP",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 24.20913314819336
+    },
+    {
+      "hex" : "01",
+      "key" : "BCTS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00",
+      "key" : "BCTW",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "09",
+      "key" : "BDD1",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 9
+    },
+    {
+      "hex" : "09",
+      "key" : "BDD2",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 9
+    },
+    {
+      "hex" : "09",
+      "key" : "BDD3",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 9
+    },
+    {
+      "hex" : "00",
+      "key" : "BDVT",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "BEMB",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "72 12",
+      "key" : "BFC1",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 29202
+    },
+    {
+      "hex" : "C9 10",
+      "key" : "BFC2",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 51472
+    },
+    {
+      "hex" : "00 00",
+      "key" : "BFCT",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "BFLO",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "57 11",
+      "key" : "BFWC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 22289
+    },
+    {
+      "hex" : "25 C6",
+      "key" : "BIMX",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 9670
+    },
+    {
+      "hex" : "00 00",
+      "key" : "BIPD",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "BITV",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "BLTA",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "69 DA 00 00",
+      "key" : "BLTO",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 1775894528
+    },
+    {
+      "hex" : "9F 00 00 00 B2 48 00 00 38 0E 00 00 00 00 00 00",
+      "key" : "BLTP",
+      "size" : 16,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "32 38 30 33 33 31 00",
+      "key" : "BMDT",
+      "size" : 7,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "03",
+      "key" : "BNCB",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 3
+    },
+    {
+      "hex" : "",
+      "key" : "BNCM",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "04",
+      "key" : "BNCR",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 4
+    },
+    {
+      "hex" : "01",
+      "key" : "BNum",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00 03",
+      "key" : "BQCC",
+      "size" : 2,
+      "type" : "si16",
+      "value" : 3
+    },
+    {
+      "hex" : "06 60",
+      "key" : "BQD1",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1632
+    },
+    {
+      "hex" : "06 60",
+      "key" : "BQD2",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1632
+    },
+    {
+      "hex" : "06 60",
+      "key" : "BQD3",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1632
+    },
+    {
+      "hex" : "13 CC",
+      "key" : "BQX1",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 5068
+    },
+    {
+      "hex" : "13 C7",
+      "key" : "BQX2",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 5063
+    },
+    {
+      "hex" : "13 B2",
+      "key" : "BQX3",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 5042
+    },
+    {
+      "hex" : "00 00",
+      "key" : "BROS",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 64",
+      "key" : "BRSC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 100
+    },
+    {
+      "hex" : "14",
+      "key" : "BRTC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 20
+    },
+    {
+      "hex" : "00",
+      "key" : "BRTE",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "BRTG",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "05",
+      "key" : "BRTH",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 5
+    },
+    {
+      "hex" : "05",
+      "key" : "BRTM",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 5
+    },
+    {
+      "hex" : "00 00",
+      "key" : "BRTP",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "22",
+      "key" : "BSAC",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "C2",
+      "key" : "BSIn",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01 10",
+      "key" : "BSSA",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 272
+    },
+    {
+      "hex" : "05 00",
+      "key" : "BSSC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1280
+    },
+    {
+      "hex" : "00",
+      "key" : "BTFU",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "05 E0",
+      "key" : "BTIL",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1504
+    },
+    {
+      "hex" : "02",
+      "key" : "BTTI",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 2
+    },
+    {
+      "hex" : "04",
+      "key" : "BTVI",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 4
+    },
+    {
+      "hex" : "6B CE",
+      "key" : "BTVS",
+      "size" : 2,
+      "type" : "fp1f",
+      "value" : 0.84222412109375
+    },
+    {
+      "hex" : "64",
+      "key" : "BUIC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 100
+    },
+    {
+      "hex" : "90 10",
+      "key" : "BVVL",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 36880
+    },
+    {
+      "hex" : "F4 10",
+      "key" : "BVVN",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 62480
+    },
+    {
+      "hex" : "FE 10",
+      "key" : "BVVO",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 65040
+    },
+    {
+      "hex" : "F4 10",
+      "key" : "BVVP",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 62480
+    },
+    {
+      "hex" : "90 10",
+      "key" : "BVVQ",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 36880
+    },
+    {
+      "hex" : "90 10",
+      "key" : "BVVR",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 36880
+    },
+    {
+      "hex" : "00",
+      "key" : "BWLM",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "Bvt0",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "69 DA 00 00",
+      "key" : "Bvt1",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 1775894528
+    },
+    {
+      "hex" : "CD CC CC BD",
+      "key" : "Bvt2",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : -0.10000000149011612
+    },
+    {
+      "hex" : "CD CC CC 3D",
+      "key" : "Bvt3",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.10000000149011612
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "Bvt4",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "Bvt5",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "C0 47 E1 3D",
+      "key" : "Bvt6",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.1100001335144043
+    },
+    {
+      "hex" : "14 AE 87 40",
+      "key" : "Bvt7",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 4.239999771118164
+    },
+    {
+      "hex" : "14 AE 87 40",
+      "key" : "Bvt8",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 4.239999771118164
+    },
+    {
+      "hex" : "00",
+      "key" : "Bvt9",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "9F 00 00 00 B2 48 00 00 38 0E 00 00 00 00 00 00",
+      "key" : "Bvta",
+      "size" : 16,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "Bvtb",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "",
+      "key" : "Bvtc",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvtd",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvte",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvtf",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvtg",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvth",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvti",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvtj",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvtk",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvtl",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvtm",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvtn",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "Bvto",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "CBD0",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "CBD1",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "CBD2",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "CBD3",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "CBD4",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "CBIV",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "CBPL",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "CBSC",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "CBSV",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "CBTC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "CH0H",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "CHBI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "31 88",
+      "key" : "CHBV",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 12680
+    },
+    {
+      "hex" : "01",
+      "key" : "CHCC",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "CHCE",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "CHCR",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "B8 8A",
+      "key" : "CHGC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 47242
+    },
+    {
+      "hex" : "",
+      "key" : "CHGD",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 00",
+      "key" : "CHGI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "31 88",
+      "key" : "CHGV",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 12680
+    },
+    {
+      "hex" : "0B 58",
+      "key" : "CHII",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2904
+    },
+    {
+      "hex" : "01",
+      "key" : "CHIM",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00",
+      "key" : "CHIT",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "",
+      "key" : "CHLS",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 00 00",
+      "key" : "CHLT",
+      "size" : 3,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "04",
+      "key" : "CHNC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 4
+    },
+    {
+      "hex" : "FF FF FF FF",
+      "key" : "CLKA",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 4294967295
+    },
+    {
+      "hex" : "D6 EC F4 5D 02 00",
+      "key" : "CLKL",
+      "size" : 6,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "05 00 23 5E 02 00",
+      "key" : "CLKM",
+      "size" : 6,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "29 03 B7 57 74 35",
+      "key" : "CLKO",
+      "size" : 6,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 80 00 00",
+      "key" : "CLKR",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 8388608
+    },
+    {
+      "hex" : "FF FF",
+      "key" : "CLSD",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 65535
+    },
+    {
+      "hex" : "FF FF",
+      "key" : "CLWK",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 65535
+    },
+    {
+      "hex" : "",
+      "key" : "CPL!",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "CPL1",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "CPL2",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "07 80",
+      "key" : "CPPL",
+      "size" : 2,
+      "type" : "sp87",
+      "value" : 15
+    },
+    {
+      "hex" : "64 00",
+      "key" : "CPTX",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 100
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D1Ac",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "D1Au",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 0C",
+      "key" : "D1BD",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 12
+    },
+    {
+      "hex" : "F4 01",
+      "key" : "D1BI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 62465
+    },
+    {
+      "hex" : "02 00",
+      "key" : "D1CA",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 512
+    },
+    {
+      "hex" : "01 00",
+      "key" : "D1CD",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 256
+    },
+    {
+      "hex" : "00 06",
+      "key" : "D1CF",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 6
+    },
+    {
+      "hex" : "00 03",
+      "key" : "D1CR",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 3
+    },
+    {
+      "hex" : "00",
+      "key" : "D1CS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D1CT",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D1CU",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D1Cb",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Cc",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "01 00",
+      "key" : "D1Cf",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 256
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Ci",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Cm",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Cn",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Cr",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Cs",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Ct",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Cv",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Cw",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 7E",
+      "key" : "D1DA",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D1DE",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "02",
+      "key" : "D1DI",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 2
+    },
+    {
+      "hex" : "00 00 FF 01 AA A4 00 00",
+      "key" : "D1DP",
+      "size" : 8,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01",
+      "key" : "D1DR",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "D1Dp",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00",
+      "key" : "D1EC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D1EF",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01",
+      "key" : "D1Ep",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "0A 40 00 E0",
+      "key" : "D1FC",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 171966688
+    },
+    {
+      "hex" : "0C",
+      "key" : "D1FS",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 21 00 00",
+      "key" : "D1FV",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "FF FF",
+      "key" : "D1IC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 65535
+    },
+    {
+      "hex" : "",
+      "key" : "D1IQ",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "B8 0B",
+      "key" : "D1IR",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 47115
+    },
+    {
+      "hex" : "4C 1D 00 00",
+      "key" : "D1JA",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 1276968960
+    },
+    {
+      "hex" : "4C 1D 00 00",
+      "key" : "D1JB",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 1276968960
+    },
+    {
+      "hex" : "4C 1D 00 00 4C 1D 00 00 4C 1D 4C 1D 00 00 00 00 4C 1D 00 00 00",
+      "key" : "D1JD",
+      "size" : 21,
+      "type" : "{jst"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D1JE",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D1JF",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D1JG",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D1JI",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "98 3A",
+      "key" : "D1JM",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 38970
+    },
+    {
+      "hex" : "4C 1D",
+      "key" : "D1JN",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 19485
+    },
+    {
+      "hex" : "00",
+      "key" : "D1JP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D1JQ",
+      "size" : 18,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "4C 1D 00 00",
+      "key" : "D1JR",
+      "size" : 4,
+      "type" : "si32"
+    },
+    {
+      "hex" : "4C 1D 00 00",
+      "key" : "D1JS",
+      "size" : 4,
+      "type" : "si32"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D1JV",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D1LC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "",
+      "key" : "D1LG",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "09",
+      "key" : "D1LI",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 9
+    },
+    {
+      "hex" : "00",
+      "key" : "D1LR",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "0B B8",
+      "key" : "D1MI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 3000
+    },
+    {
+      "hex" : "00 00 EA 60",
+      "key" : "D1MP",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 60000
+    },
+    {
+      "hex" : "4E 20",
+      "key" : "D1MV",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 20000
+    },
+    {
+      "hex" : "03",
+      "key" : "D1PI",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 3
+    },
+    {
+      "hex" : "00",
+      "key" : "D1PR",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D1PS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "02",
+      "key" : "D1PT",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 2
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Pd",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "FF",
+      "key" : "D1Ps",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 255
+    },
+    {
+      "hex" : "01",
+      "key" : "D1Pt",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1Rc",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "DC 05",
+      "key" : "D1Rp",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 56325
+    },
+    {
+      "hex" : "07",
+      "key" : "D1ST",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 7
+    },
+    {
+      "hex" : "64",
+      "key" : "D1SW",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 100
+    },
+    {
+      "hex" : "13 00",
+      "key" : "D1St",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D1VC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D1VD",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "4E 20",
+      "key" : "D1VM",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 20000
+    },
+    {
+      "hex" : "20 4E",
+      "key" : "D1VR",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 8270
+    },
+    {
+      "hex" : "4E 20",
+      "key" : "D1VX",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 20000
+    },
+    {
+      "hex" : "02",
+      "key" : "D1Vb",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 2
+    },
+    {
+      "hex" : "3E 04",
+      "key" : "D1Vd",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "D1Vm",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D1Vn",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "D1WS",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D1if",
+      "size" : 12,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D1ih",
+      "size" : 12,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D1ii",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D1im",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D1in",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D1is",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "1A 03 BB A0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D1lg",
+      "size" : 30,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "05",
+      "key" : "D1li",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 5
+    },
+    {
+      "hex" : "43 84 B1 2C",
+      "key" : "D2Ac",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "D2Au",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "0C",
+      "key" : "D2BD",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 12
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2BI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2CA",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "01 00",
+      "key" : "D2CD",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 256
+    },
+    {
+      "hex" : "00 01",
+      "key" : "D2CF",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1
+    },
+    {
+      "hex" : "00 02",
+      "key" : "D2CR",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 2
+    },
+    {
+      "hex" : "00",
+      "key" : "D2CS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2CT",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2CU",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2Cb",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Cc",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Cf",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Ci",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Cm",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Cn",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Cr",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Cs",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Ct",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Cv",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Cw",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 70",
+      "key" : "D2DA",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "70 64 20 63 68 61 72 67 65 72 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D2DE",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "02",
+      "key" : "D2DI",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 2
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00",
+      "key" : "D2DP",
+      "size" : 8,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01",
+      "key" : "D2DR",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "D2Dp",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00",
+      "key" : "D2EC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D2EF",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01",
+      "key" : "D2Ep",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D2FC",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2FS",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 21 00 00",
+      "key" : "D2FV",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "FF FF",
+      "key" : "D2IC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 65535
+    },
+    {
+      "hex" : "",
+      "key" : "D2IQ",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2IR",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "4C 1D 00 00",
+      "key" : "D2JA",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 1276968960
+    },
+    {
+      "hex" : "4C 1D 00 00",
+      "key" : "D2JB",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 1276968960
+    },
+    {
+      "hex" : "4C 1D 00 00 4C 1D 00 00 4C 1D 4C 1D 00 00 00 00 4C 1D 00 00 00",
+      "key" : "D2JD",
+      "size" : 21,
+      "type" : "{jst"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D2JE",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D2JF",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D2JG",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D2JI",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "98 3A",
+      "key" : "D2JM",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 38970
+    },
+    {
+      "hex" : "4C 1D",
+      "key" : "D2JN",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 19485
+    },
+    {
+      "hex" : "00",
+      "key" : "D2JP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D2JQ",
+      "size" : 18,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "4C 1D 00 00",
+      "key" : "D2JR",
+      "size" : 4,
+      "type" : "si32"
+    },
+    {
+      "hex" : "4C 1D 00 00",
+      "key" : "D2JS",
+      "size" : 4,
+      "type" : "si32"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D2JV",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2LC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "",
+      "key" : "D2LG",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "38",
+      "key" : "D2LI",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 56
+    },
+    {
+      "hex" : "01",
+      "key" : "D2LR",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2MI",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D2MP",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2MV",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "FF",
+      "key" : "D2PI",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "00",
+      "key" : "D2PR",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2PS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2PT",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Pd",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "FF",
+      "key" : "D2Ps",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 255
+    },
+    {
+      "hex" : "00",
+      "key" : "D2Pt",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Rc",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Rp",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2ST",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2St",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2VC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "D2VD",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2VM",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2VR",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2VX",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2Vb",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "D2Vd",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "D2Vm",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "D2Vn",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "D2WS",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D2if",
+      "size" : 12,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D2ih",
+      "size" : 12,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D2ii",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D2im",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D2in",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D2is",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "1A 31 3F 03 30 04 BB A0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "D2lg",
+      "size" : 30,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "09",
+      "key" : "D2li",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 9
+    },
+    {
+      "hex" : "01",
+      "key" : "DBTE",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00",
+      "key" : "DICT",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "E4 57 00 00",
+      "key" : "DPBS",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 3830906880
+    },
+    {
+      "hex" : "E4 57 00 00",
+      "key" : "DPBW",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 3830906880
+    },
+    {
+      "hex" : "00",
+      "key" : "DSAS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "46",
+      "key" : "DULT",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 70
+    },
+    {
+      "hex" : "00",
+      "key" : "DUST",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "DUTC",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "2D",
+      "key" : "DUTT",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 45
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "EFBI",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "EFBM",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "EFBP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "",
+      "key" : "EFBS",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "EFMS",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "90 71 83 F3 43 72 48 2B BE C8 11 44 ED F2 80 07",
+      "key" : "EFMU",
+      "size" : 16,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01 01 00 00 18 00 00 00 10 00 00 00 75 17 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "EFMV",
+      "size" : 32,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "A3 F5 BA FE 41 6C 4E 8D A0 98 5E EB 1E 7D C5 2E",
+      "key" : "EFRO",
+      "size" : 16,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "EFSR",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "ERCE",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 01",
+      "key" : "ERCR",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1
+    },
+    {
+      "hex" : "00",
+      "key" : "ERCS",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "EVPF",
+      "size" : 13,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "CD BF 96 44",
+      "key" : "F0Ac",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 1205.9937744140625
+    },
+    {
+      "hex" : "2F 10 D1 3D",
+      "key" : "F0Dc",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.10208164900541306
+    },
+    {
+      "hex" : "01",
+      "key" : "F0Fb",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00 05",
+      "key" : "F0Fc",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 5
+    },
+    {
+      "hex" : "00",
+      "key" : "F0Md",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 96 44",
+      "key" : "F0Mn",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 1200
+    },
+    {
+      "hex" : "00 00 E1 45",
+      "key" : "F0Mx",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 7200
+    },
+    {
+      "hex" : "00 00",
+      "key" : "F0Sf",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "05",
+      "key" : "F0St",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 5
+    },
+    {
+      "hex" : "00 00 96 44",
+      "key" : "F0Tg",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 1200
+    },
+    {
+      "hex" : "00",
+      "key" : "FAC0",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "FAC1",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "FAC2",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "FAC3",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "FBAD",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01",
+      "key" : "FNum",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00 00 00 07",
+      "key" : "FOFC",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 7
+    },
+    {
+      "hex" : "01",
+      "key" : "FOff",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00 00",
+      "key" : "FRmp",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "GPUB",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "GPUC",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "GPUD",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "F0 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "GPUS",
+      "size" : 32,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "HBKP",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 05 46 00",
+      "key" : "HBKT",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 345600
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "HBKU",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "05",
+      "key" : "HC0N",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 5
+    },
+    {
+      "hex" : "19",
+      "key" : "HC0T",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 25
+    },
+    {
+      "hex" : "10",
+      "key" : "HI0N",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 16
+    },
+    {
+      "hex" : "00",
+      "key" : "HI0T",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "10",
+      "key" : "HI1N",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 16
+    },
+    {
+      "hex" : "00",
+      "key" : "HI1T",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "HNVD",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IALR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IARR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "IBAC",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "IBAF",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IBLR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "6F 89 F8 3F",
+      "key" : "IC0R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 1.9416941404342651
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IC1C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IC5C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "ICAC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "ICEC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "ICGC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "ICSC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "63 D4 E4 3F",
+      "key" : "ID0R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 1.7877315282821655
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IF3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IHCC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IHNR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IIDC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IK3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IKBC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IL5C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "ILDC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IM0C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IM1C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IMCC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IO3R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IO5R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IP3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "48 9E 8C 3D",
+      "key" : "IPBR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.06866127252578735
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IR3R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IT3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IT5C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IULC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IW2C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "IW3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "D4 5A 01 A5 42 56 23 CF 3D EB 06 59 F7 20 72 74 80 75 94 0D 7C A1 35 0F 84 63 44 3D 00 00 F3 87",
+      "key" : "KDD0",
+      "size" : 32,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "A9 0E 00 00 00 00 0E E4 00 00 00 00 00 00 05 08 C0 AF 00 00 00 00 00 00 00 00 00 00 34 32 00 00",
+      "key" : "KDD1",
+      "size" : 32,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01",
+      "key" : "KDTP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00 35",
+      "key" : "KINC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 53
+    },
+    {
+      "hex" : "4D 53 44 57",
+      "key" : "KINV",
+      "size" : 4,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "4D 53 44 57",
+      "key" : "KINX",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "02",
+      "key" : "LCAD",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 2
+    },
+    {
+      "hex" : "00",
+      "key" : "LCAE",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "LCFS",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "LCRC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "72",
+      "key" : "LCSA",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 114
+    },
+    {
+      "hex" : "03",
+      "key" : "LDKN",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 3
+    },
+    {
+      "hex" : "00 00",
+      "key" : "LDSS",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00",
+      "key" : "LDWA",
+      "size" : 8,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01 87 DD 0F",
+      "key" : "LDWE",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 02",
+      "key" : "LDWL",
+      "size" : 8,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 E5 1E 08 00 00 00",
+      "key" : "LGPA",
+      "size" : 8,
+      "type" : "ui64"
+    },
+    {
+      "hex" : "",
+      "key" : "LGPB",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "LGPD",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00",
+      "key" : "LGPE",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "LGPI",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "",
+      "key" : "LGPP",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00",
+      "key" : "LIDB",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MBSS",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 01 02",
+      "key" : "MEPS",
+      "size" : 3,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MFIC",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "MFIX",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "MPBd",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "MPTB",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "MPWF",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "MSAE",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "4B",
+      "key" : "MSAL",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "03",
+      "key" : "MSAP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 3
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSAc",
+      "size" : 2,
+      "type" : "fp88",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSAf",
+      "size" : 2,
+      "type" : "fp6a",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSAg",
+      "size" : 2,
+      "type" : "fp88",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSBC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "7C 9D 15 3E",
+      "key" : "MSBP",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.14610856771469116
+    },
+    {
+      "hex" : "04 1D",
+      "key" : "MSBc",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 1053
+    },
+    {
+      "hex" : "7C 9D 15 3E",
+      "key" : "MSBp",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.14610856771469116
+    },
+    {
+      "hex" : "00 06",
+      "key" : "MSC0",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 6
+    },
+    {
+      "hex" : "00 0D",
+      "key" : "MSC1",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 13
+    },
+    {
+      "hex" : "00 3A",
+      "key" : "MSC2",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 58
+    },
+    {
+      "hex" : "00",
+      "key" : "MSFE",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSFL",
+      "size" : 4,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00",
+      "key" : "MSFM",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSFN",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSFV",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "MSKE",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSKT",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSLC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSLD",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "MSLE",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00",
+      "key" : "MSLG",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSLP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSLS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSPA",
+      "size" : 2,
+      "type" : "fp6a",
+      "value" : 0
+    },
+    {
+      "hex" : "05",
+      "key" : "MSPC",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 5
+    },
+    {
+      "hex" : "00",
+      "key" : "MSPP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSPR",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 01",
+      "key" : "MSPS",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "1E 10 10 09 00",
+      "key" : "MSPT",
+      "size" : 5,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 01 00 01 00 01",
+      "key" : "MSPU",
+      "size" : 6,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSQC",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "02",
+      "key" : "MSQL",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 2
+    },
+    {
+      "hex" : "05",
+      "key" : "MSQM",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 5
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSQW",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSSB",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSSC",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00",
+      "key" : "MSSD",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "05",
+      "key" : "MSSP",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 5
+    },
+    {
+      "hex" : "00",
+      "key" : "MSSS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSSW",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MST3",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00",
+      "key" : "MST6",
+      "size" : 8,
+      "type" : "ui64"
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSTC",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSTD",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "12 7F 6B 9D",
+      "key" : "MSTL",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 310340509
+    },
+    {
+      "hex" : "19",
+      "key" : "MSTS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 25
+    },
+    {
+      "hex" : "20",
+      "key" : "MSWr",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 32
+    },
+    {
+      "hex" : "30 2C",
+      "key" : "MSX0",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 12332
+    },
+    {
+      "hex" : "0C",
+      "key" : "MSX2",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 12
+    },
+    {
+      "hex" : "30",
+      "key" : "MSX9",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 48
+    },
+    {
+      "hex" : "4D 53 41 66",
+      "key" : "MSXA",
+      "size" : 4,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSXC",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "MSXD",
+      "size" : 16,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "MSXH",
+      "size" : 16,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F 20",
+      "key" : "MSXK",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 FD E8 00 00 FD E8 00 00 FD E8 00 00 FD E8",
+      "key" : "MSXL",
+      "size" : 16,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "2D",
+      "key" : "MSXN",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 45
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSXP",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "01 02 03 04",
+      "key" : "MSXS",
+      "size" : 4,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "FF FF FF FF",
+      "key" : "MSXT",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 4294967295
+    },
+    {
+      "hex" : "00 00",
+      "key" : "MSXU",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSXZ",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSXb",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSXc",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "MSXd",
+      "size" : 16,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "MSXh",
+      "size" : 16,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "MSXk",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "28 6B 6E 4E 28 6B 6E 4E 28 6B 6E 4E 28 6B 6E 4E",
+      "key" : "MSXl",
+      "size" : 16,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00 08",
+      "key" : "MSXm",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 8
+    },
+    {
+      "hex" : "53",
+      "key" : "MSXn",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 83
+    },
+    {
+      "hex" : "01 02 03 04",
+      "key" : "MSXs",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 16909060
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "MSXt",
+      "size" : 16,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "00",
+      "key" : "MSbc",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MSkc",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSt0",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSt1",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSt2",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MSt3",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "MStc",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "02 34",
+      "key" : "MSxb",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "02 34 00 00 42 A1 B8 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "MSxd",
+      "size" : 32,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "02 37 00 00 11 A8 B8 00 00 00 00 00 00 00 00 00",
+      "key" : "MSxs",
+      "size" : 16,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT0c",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT0g",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT0t",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT0z",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT1c",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT1g",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT1t",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT2c",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT2g",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT2t",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT3c",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT3g",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MT3t",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MTBc",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MTBg",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "MTBt",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "N0Tr",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "N0Tw",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "",
+      "key" : "NACK",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00",
+      "key" : "NATJ",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "NATi",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "",
+      "key" : "NESN",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00",
+      "key" : "NOPB",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "NTAP",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "",
+      "key" : "NTOK",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "01",
+      "key" : "Ns0T",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "01",
+      "key" : "NsNL",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "OSSS",
+      "size" : 32,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 34",
+      "key" : "OSWD",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 52
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PALR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PARR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PBLR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "CD DB C4 41",
+      "key" : "PC0R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 24.607324600219727
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PC1C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PC5C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PCAC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PCEC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PCGC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "02 41",
+      "key" : "PCPC",
+      "size" : 2,
+      "type" : "sp87",
+      "value" : 4.5078125
+    },
+    {
+      "hex" : "06 88",
+      "key" : "PCPG",
+      "size" : 2,
+      "type" : "sp87",
+      "value" : 13.0625
+    },
+    {
+      "hex" : "0A EF",
+      "key" : "PCPT",
+      "size" : 2,
+      "type" : "sp87",
+      "value" : 21.8671875
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PCSC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "C5 7B 07 42",
+      "key" : "PDTR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 33.87086868286133
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PF3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PHCC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PHNR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PIDC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PK3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PKBC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PL5C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PLDC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PM0C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PM1C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PMCC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PO3R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PO5R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PP3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "34 C4 5E 3F",
+      "key" : "PPBR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.8701813220977783
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PR3R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "B2 9A 07 42",
+      "key" : "PSTR",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 33.90106964111328
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PT3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PT5C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PULC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PW2C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PW3C",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 04 42",
+      "key" : "PZ0E",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 33
+    },
+    {
+      "hex" : "75 DA A5 41",
+      "key" : "PZ0F",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 20.73166847229004
+    },
+    {
+      "hex" : "CD DB C4 41",
+      "key" : "PZ0G",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 24.607324600219727
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PZ0T",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 04 42",
+      "key" : "PZ1E",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 33
+    },
+    {
+      "hex" : "27 8C BD 41",
+      "key" : "PZ1F",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 23.69343376159668
+    },
+    {
+      "hex" : "CD DB C4 41",
+      "key" : "PZ1G",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 24.607324600219727
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PZ1T",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "BE 33 F3 40",
+      "key" : "PZ2E",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 7.600066184997559
+    },
+    {
+      "hex" : "D8 67 8E 3D",
+      "key" : "PZ2F",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.06953400373458862
+    },
+    {
+      "hex" : "48 9E 8C 3D",
+      "key" : "PZ2G",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.06866127252578735
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PZ2T",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "FF 8F 48 42",
+      "key" : "PZ3E",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 50.140621185302734
+    },
+    {
+      "hex" : "B0 96 E9 3B",
+      "key" : "PZ3F",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.007128559052944183
+    },
+    {
+      "hex" : "D0 B9 9A 3B",
+      "key" : "PZ3G",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.0047218576073646545
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "PZ3T",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "QCEC",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QCFE",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QCHA",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QCHE",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "FF",
+      "key" : "QCHa",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QCLA",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QCLE",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "QCLV",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "FF",
+      "key" : "QCLa",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QCLv",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QCPE",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "QECI",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "QECS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "QENA",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "01",
+      "key" : "QENN",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QERI",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QERR",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QERS",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "QFL!",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "QIEC",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QIFE",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QIHA",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QIHE",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "FF",
+      "key" : "QIHa",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QILA",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QILE",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "QILV",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "FF",
+      "key" : "QILa",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QILv",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "QIPE",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "01",
+      "key" : "QVER",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 1
+    },
+    {
+      "hex" : "00 00 00 3B",
+      "key" : "RBID",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 59
+    },
+    {
+      "hex" : "00 00 00 05",
+      "key" : "RBRV",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 5
+    },
+    {
+      "hex" : "00 00 80 12",
+      "key" : "RCID",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 32786
+    },
+    {
+      "hex" : "00 00 00 10",
+      "key" : "RCRV",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 16
+    },
+    {
+      "hex" : "00 04 04 E0 0E A2 80 26",
+      "key" : "RECI",
+      "size" : 8,
+      "type" : "ui64"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "RESV",
+      "size" : 16,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "03",
+      "key" : "RGEN",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 3
+    },
+    {
+      "hex" : "00 00 00 00 00 00",
+      "key" : "RMAC",
+      "size" : 6,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "46 56 39 30 32 31 32 30 4B 34 38 4E 56 46 4C 41 54",
+      "key" : "RMSN",
+      "size" : 17,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "6A 32 32 33 00 00 00 00",
+      "key" : "RPlt",
+      "size" : 8,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "46 56 46 43 51 50 34 59 50 33 58 59 00 00 00 00",
+      "key" : "RSSN",
+      "size" : 16,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "",
+      "key" : "RUID",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "RVER",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "58 30 00 00",
+      "key" : "RWCV",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "0A D7 23 3F",
+      "key" : "SB0G",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.6399999856948853
+    },
+    {
+      "hex" : "03",
+      "key" : "SB0H",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 3
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "SB0N",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "07 15",
+      "key" : "SB0W",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 7.08203125
+    },
+    {
+      "hex" : "07 15",
+      "key" : "SB0X",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 7.08203125
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "SBF ",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "SBFD",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "01",
+      "key" : "SBFE",
+      "size" : 1,
+      "type" : "flag"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "SBFF",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "SBFL",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "SBFN",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "SBFU",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 03 FF FF",
+      "key" : "SBFV",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "SBFZ",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "SCIL",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "SPH0",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "SPHR",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "SPHS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "SPHT",
+      "size" : 2,
+      "type" : "ui16",
+      "value" : 0
+    },
+    {
+      "hex" : "12 40",
+      "key" : "TA0V",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 18.25
+    },
+    {
+      "hex" : "27 4C",
+      "key" : "TB0T",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 39.296875
+    },
+    {
+      "hex" : "27 4C",
+      "key" : "TB1T",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 39.296875
+    },
+    {
+      "hex" : "23 4C",
+      "key" : "TB2T",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 35.296875
+    },
+    {
+      "hex" : "45 0E",
+      "key" : "TC0E",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 69.0546875
+    },
+    {
+      "hex" : "47 B7",
+      "key" : "TC0F",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 71.71484375
+    },
+    {
+      "hex" : "00 1C",
+      "key" : "TC0L",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 0.109375
+    },
+    {
+      "hex" : "3F A0",
+      "key" : "TC0P",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 63.625
+    },
+    {
+      "hex" : "00 24",
+      "key" : "TC0T",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 0.140625
+    },
+    {
+      "hex" : "44 00",
+      "key" : "TC1C",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 68
+    },
+    {
+      "hex" : "45 00",
+      "key" : "TC2C",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 69
+    },
+    {
+      "hex" : "44 00",
+      "key" : "TC3C",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 68
+    },
+    {
+      "hex" : "45 00",
+      "key" : "TC4C",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 69
+    },
+    {
+      "hex" : "47 00",
+      "key" : "TCGC",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 71
+    },
+    {
+      "hex" : "47 24",
+      "key" : "TCMX",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 71.140625
+    },
+    {
+      "hex" : "45 00",
+      "key" : "TCSA",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 69
+    },
+    {
+      "hex" : "47 24",
+      "key" : "TCXC",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 71.140625
+    },
+    {
+      "hex" : "00 B8 29 00 00 00 00 00",
+      "key" : "TDFR",
+      "size" : 8,
+      "type" : "ioft"
+    },
+    {
+      "hex" : "03 76",
+      "key" : "TF0S",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 3.4609375
+    },
+    {
+      "hex" : "32 D4",
+      "key" : "TH0F",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 50.828125
+    },
+    {
+      "hex" : "33 40",
+      "key" : "TH0X",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 51.25
+    },
+    {
+      "hex" : "33 40",
+      "key" : "TH0a",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 51.25
+    },
+    {
+      "hex" : "32 00",
+      "key" : "TH0b",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 50
+    },
+    {
+      "hex" : "34 E1",
+      "key" : "TH0c",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 52.87890625
+    },
+    {
+      "hex" : "35 23",
+      "key" : "TH0d",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 53.13671875
+    },
+    {
+      "hex" : "34 10",
+      "key" : "TI0P",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 52.0625
+    },
+    {
+      "hex" : "38 D0",
+      "key" : "TM0P",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 56.8125
+    },
+    {
+      "hex" : "39 40",
+      "key" : "TM1P",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 57.25
+    },
+    {
+      "hex" : "33 30",
+      "key" : "TMLB",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 51.1875
+    },
+    {
+      "hex" : "45 00",
+      "key" : "TPCD",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 69
+    },
+    {
+      "hex" : "3E A0",
+      "key" : "TTLD",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 62.625
+    },
+    {
+      "hex" : "32 F0",
+      "key" : "TW0P",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 50.9375
+    },
+    {
+      "hex" : "37 B0",
+      "key" : "Th1H",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 55.6875
+    },
+    {
+      "hex" : "1F 40",
+      "key" : "Ts0P",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 31.25
+    },
+    {
+      "hex" : "2B F7",
+      "key" : "Ts0S",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 43.96484375
+    },
+    {
+      "hex" : "21 A0",
+      "key" : "Ts1P",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 33.625
+    },
+    {
+      "hex" : "29 B8",
+      "key" : "Ts1S",
+      "size" : 2,
+      "type" : "sp78",
+      "value" : 41.71875
+    },
+    {
+      "hex" : "AD 0C 82 3F",
+      "key" : "VCAC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 1.0160118341445923
+    },
+    {
+      "hex" : "DD C4 83 3F",
+      "key" : "VCGC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 1.0294452905654907
+    },
+    {
+      "hex" : "55 09 4E 3F",
+      "key" : "VCSC",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0.8048298954963684
+    },
+    {
+      "hex" : "88 AA 97 41",
+      "key" : "VD0R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 18.958267211914062
+    },
+    {
+      "hex" : "BD C6 4A 41",
+      "key" : "VP0R",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 12.6735200881958
+    },
+    {
+      "hex" : "00",
+      "key" : "WCPW",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "WKEN",
+      "size" : 4,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00",
+      "key" : "WKOS",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "00",
+      "key" : "WKTP",
+      "size" : 1,
+      "type" : "ui8 ",
+      "value" : 0
+    },
+    {
+      "hex" : "FF",
+      "key" : "WOr0",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "FF",
+      "key" : "WOw0",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "FF",
+      "key" : "WOw1",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "FF",
+      "key" : "WPo0",
+      "size" : 1,
+      "type" : "si8 ",
+      "value" : -1
+    },
+    {
+      "hex" : "0F",
+      "key" : "ZPEN",
+      "size" : 1,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "10 00 00 00",
+      "key" : "aDC#",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 268435456
+    },
+    {
+      "hex" : "",
+      "key" : "aDC?",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP01",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP02",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP03",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP04",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP05",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP06",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP07",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP08",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP09",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP0a",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP0b",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP0c",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP0d",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP0e",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP0f",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP10",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP11",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP12",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP13",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP14",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP15",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP16",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP17",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP18",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "gP19",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hC0I",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hC0N",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hC0S",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hC0T",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hI0I",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hI0N",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hI0S",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hI0T",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hI1I",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hI1N",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hI1S",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hI1T",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hQTZ",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hSci",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "hSdn",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "",
+      "key" : "hSia",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hSii",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "",
+      "key" : "hSij",
+      "size" : 0,
+      "type" : ""
+    },
+    {
+      "hex" : "01 02 00",
+      "key" : "hSta",
+      "size" : 3,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "hSup",
+      "size" : 4,
+      "type" : "flt ",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00",
+      "key" : "pmFC",
+      "size" : 2,
+      "type" : "hex_"
+    },
+    {
+      "hex" : "3A EE 24 00 20 6C 00 00",
+      "key" : "zSAa",
+      "size" : 8,
+      "type" : "ui64"
+    },
+    {
+      "hex" : "FB 91 00 00",
+      "key" : "zSAc",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 4220583936
+    },
+    {
+      "hex" : "88 03 00 00",
+      "key" : "zSAi",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 2281897984
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00",
+      "key" : "zSBa",
+      "size" : 8,
+      "type" : "ui64"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "zSBc",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "zSBi",
+      "size" : 4,
+      "type" : "si32"
+    },
+    {
+      "hex" : "00 00 00 00 00 00 00 00",
+      "key" : "zSDa",
+      "size" : 8,
+      "type" : "si64"
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "zSDc",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "F6 7B 9B 05 00 00 00 00",
+      "key" : "zSEi",
+      "size" : 8,
+      "type" : "ui64"
+    },
+    {
+      "hex" : "C0 24 00 00",
+      "key" : "zSEj",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 3223584768
+    },
+    {
+      "hex" : "72 6A 34 72 70 71 75 38 70 61 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "key" : "zSEm",
+      "size" : 32,
+      "type" : "ch8*"
+    },
+    {
+      "hex" : "48 28 00 00",
+      "key" : "zSEs",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 1210580992
+    },
+    {
+      "hex" : "91 69 C0 05 00 00 00 00",
+      "key" : "zSEw",
+      "size" : 8,
+      "type" : "ui64"
+    },
+    {
+      "hex" : "A5 B6 30 14 00 00 00 00",
+      "key" : "zSLa",
+      "size" : 8,
+      "type" : "si64"
+    },
+    {
+      "hex" : "3E BC 04 00",
+      "key" : "zSLc",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 1052509184
+    },
+    {
+      "hex" : "4E 84 00 00",
+      "key" : "zSLi",
+      "size" : 4,
+      "type" : "si32"
+    },
+    {
+      "hex" : "A5 B6 30 14 00 00 00 00",
+      "key" : "zSPa",
+      "size" : 8,
+      "type" : "ui64"
+    },
+    {
+      "hex" : "03 92 00 00",
+      "key" : "zSPc",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 59899904
+    },
+    {
+      "hex" : "00 00 00 00",
+      "key" : "zSPe",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 0
+    },
+    {
+      "hex" : "4E 84 00 00",
+      "key" : "zSPi",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 1317273600
+    },
+    {
+      "hex" : "0E 4A 00 00",
+      "key" : "zSPm",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 239730688
+    },
+    {
+      "hex" : "FB 06 00 00",
+      "key" : "zSPn",
+      "size" : 4,
+      "type" : "ui32",
+      "value" : 4211474432
+    },
+    {
+      "hex" : "",
+      "key" : "zSPp",
+      "size" : 0,
+      "type" : ""
+    }
+  ],
+  "timestamp" : "2026-11-06T05:55:00Z"
+}

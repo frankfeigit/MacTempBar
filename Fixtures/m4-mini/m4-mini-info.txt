@@ -1,0 +1,6 @@
+hw.model:       Mac16,10
+cpu:            Apple M4
+apple silicon:  yes
+ncpu:           10
+perf cores:     4
+macOS:          26.7.1

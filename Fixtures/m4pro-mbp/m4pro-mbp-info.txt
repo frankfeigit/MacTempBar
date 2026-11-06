@@ -1,0 +1,6 @@
+hw.model:       Mac16,8
+cpu:            Apple M4 Pro
+apple silicon:  yes
+ncpu:           12
+perf cores:     8
+macOS:          26.7.1
