@@ -9,6 +9,9 @@ struct SparkPoint {
 }
 
 /// A metric's recent history for the popover sparklines (T2.4).
+/// `interval` is the configured sampling period: the chart splits its line
+/// where two points are further apart than 2.5 × it, so sleep, screen lock
+/// and stalls all leave a visible gap.
 struct MetricSeries: Identifiable {
     let id: String
     let title: String
@@ -16,9 +19,17 @@ struct MetricSeries: Identifiable {
     let points: [SparkPoint]
     /// Smallest y-domain span in display units (never start from 0).
     let minSpan: Double
+    let interval: TimeInterval
 
     var minValue: Double? { points.compactMap(\.value).min() }
     var maxValue: Double? { points.compactMap(\.value).max() }
+
+    /// Fixed x-axis: "now − 10 minutes" … "now"; older points clip away.
+    static let windowSeconds: TimeInterval = 600
+    let now: Date
+    var xDomain: ClosedRange<Date> {
+        now.addingTimeInterval(-Self.windowSeconds) ... now
+    }
 
     /// Chart y-domain: window [min, max] with 10 % headroom top and bottom;
     /// flat or near-flat windows expand to `minSpan` around the midpoint.
@@ -89,26 +100,24 @@ final class HistoryStore: ObservableObject {
         let tempUnit = settings.temperatureUnitSymbol
         // Minimum spans in display units: 2 °C == 3.6 °F.
         let tempSpan = settings.unit == .fahrenheit ? 3.6 : 2.0
+        let interval = TimeInterval(settings.refreshInterval)
+        let now = Date()
+        func make(_ id: String, _ title: String, _ unit: String, _ minSpan: Double,
+                  _ value: (Snapshot) -> Double?) -> MetricSeries {
+            MetricSeries(id: id, title: title, unit: unit,
+                         points: snapshots.map { SparkPoint(date: $0.date, value: value($0)) },
+                         minSpan: minSpan, interval: interval, now: now)
+        }
         var result = [
-            MetricSeries(id: "cpuTemp", title: "CPU", unit: tempUnit,
-                         points: snapshots.map {
-                             SparkPoint(date: $0.date, value: settings.displayTemperature($0.cpuTemp))
-                         }, minSpan: tempSpan),
-            MetricSeries(id: "gpuTemp", title: "GPU", unit: tempUnit,
-                         points: snapshots.map {
-                             SparkPoint(date: $0.date, value: settings.displayTemperature($0.gpuTemp))
-                         }, minSpan: tempSpan),
-            MetricSeries(id: "power", title: settings.string(.power), unit: "W",
-                         points: snapshots.map { SparkPoint(date: $0.date, value: $0.systemPowerW) },
-                         minSpan: 2.0),
+            make("cpuTemp", "CPU", tempUnit, tempSpan) { settings.displayTemperature($0.cpuTemp) },
+            make("gpuTemp", "GPU", tempUnit, tempSpan) { settings.displayTemperature($0.gpuTemp) },
+            make("power", settings.string(.power), "W", 2.0) { $0.systemPowerW },
         ]
         let fanIndices = Set(snapshots.flatMap { $0.fans.map(\.index) }).sorted()
         for index in fanIndices {
-            result.append(MetricSeries(id: "fan\(index)", title: fanTitle(index, settings), unit: " rpm",
-                                       points: snapshots.map {
-                                           SparkPoint(date: $0.date,
-                                                      value: $0.fans.first { $0.index == index }?.rpm)
-                                       }, minSpan: 300))
+            result.append(make("fan\(index)", fanTitle(index, settings), " rpm", 300) {
+                $0.fans.first { $0.index == index }?.rpm
+            })
         }
         return result
     }

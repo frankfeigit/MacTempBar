@@ -171,14 +171,16 @@ final class StatusItemController: NSObject {
         }
     }
 
-    /// Menu-bar title like `C54° G52° 10W F0`; prefixes are language-invariant.
-    private static func title(for snapshot: Snapshot, settings: AppSettings) -> String {
+    /// Menu-bar title like `CPU 54° GPU 51° 10W FAN 0`. The prefixes are
+    /// fixed English (never localized, and "CPU"/"GPU" cannot be misread as
+    /// °C in °F mode); hidden items leave no prefix, value or spacing behind.
+    static func title(for snapshot: Snapshot, settings: AppSettings) -> String {
         var parts: [String] = []
         if settings.shows(.cpu) {
-            parts.append(prefixed("C", settings.displayTemperature(snapshot.cpuTemp), "°"))
+            parts.append(prefixed("CPU", settings.displayTemperature(snapshot.cpuTemp), "°"))
         }
         if settings.shows(.gpu) {
-            parts.append(prefixed("G", settings.displayTemperature(snapshot.gpuTemp), "°"))
+            parts.append(prefixed("GPU", settings.displayTemperature(snapshot.gpuTemp), "°"))
         }
         if settings.shows(.power) {
             parts.append(snapshot.systemPowerW.map { "\(Int($0.rounded()))W" } ?? "--")
@@ -194,17 +196,17 @@ final class StatusItemController: NSObject {
         ])
     }
 
-    /// `C54°` / `C--` — prefixed so the four values stay distinguishable.
+    /// `CPU 54°` / `CPU --` — the space keeps the prefix from reading as a unit.
     private static func prefixed(_ prefix: String, _ value: Double?, _ unit: String) -> String {
-        guard let value else { return "\(prefix)--" }
-        return "\(prefix)\(Int(value.rounded()))\(unit)"
+        guard let value else { return "\(prefix) --" }
+        return "\(prefix) \(Int(value.rounded()))\(unit)"
     }
 
     /// With several fans the fastest one wins; a parked fan (0 rpm) is a
-    /// real reading (`F0`), not `F--`.
+    /// real reading (`FAN 0`), not `FAN --`.
     private static func fanText(_ snapshot: Snapshot) -> String {
-        guard let fan = snapshot.fans.max(by: { $0.rpm < $1.rpm }) else { return "F--" }
-        return "F\(Int(fan.rpm.rounded()))"
+        guard let fan = snapshot.fans.max(by: { $0.rpm < $1.rpm }) else { return "FAN --" }
+        return "FAN \(Int(fan.rpm.rounded()))"
     }
 }
 
