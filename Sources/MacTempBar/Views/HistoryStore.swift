@@ -94,6 +94,12 @@ final class HistoryStore: ObservableObject {
                         fans: [], details: []))
     }
 
+    /// Snapshots of the last `seconds` (diagnostics export, T2.8).
+    func recentSnapshots(seconds: TimeInterval = 60) -> [Snapshot] {
+        let cutoff = Date().addingTimeInterval(-seconds)
+        return snapshots.filter { $0.date >= cutoff }
+    }
+
     private func append(_ snapshot: Snapshot) {
         snapshots.append(snapshot)
         if snapshots.count > Self.capacity {

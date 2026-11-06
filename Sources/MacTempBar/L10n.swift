@@ -19,6 +19,7 @@ enum L10n {
         case allSensors
         case noDataSampling
         case settingsButton
+        case exportDiagnostics
         case quit
         case settingsTitle
         case languageLabel
@@ -64,6 +65,7 @@ enum L10n {
             Key.allSensors.rawValue: "全部传感器",
             Key.noDataSampling.rawValue: "无数据（采样中…）",
             Key.settingsButton.rawValue: "设置…",
+            Key.exportDiagnostics.rawValue: "导出诊断信息…",
             Key.quit.rawValue: "退出",
             Key.settingsTitle.rawValue: "设置",
             Key.languageLabel.rawValue: "界面语言",
@@ -95,6 +97,7 @@ enum L10n {
             Key.allSensors.rawValue: "All sensors",
             Key.noDataSampling.rawValue: "No data (sampling…)",
             Key.settingsButton.rawValue: "Settings…",
+            Key.exportDiagnostics.rawValue: "Export Diagnostics…",
             Key.quit.rawValue: "Quit",
             Key.settingsTitle.rawValue: "Settings",
             Key.languageLabel.rawValue: "Language",

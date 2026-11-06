@@ -1,6 +1,7 @@
 import AppKit
 import Combine
 import SwiftUI
+import UniformTypeIdentifiers
 
 import SensorCore
 
@@ -29,6 +30,7 @@ final class StatusItemController: NSObject {
         popover.contentViewController = NSHostingController(
             rootView: PopoverView(store: store, history: history, settings: settings,
                                   openSettings: { [weak self] in self?.openSettings() },
+                                  exportDiagnostics: { [weak self] in self?.exportDiagnostics() },
                                   maxHeightProvider: { [weak self] in Self.popoverMaxHeight(button: self?.statusItem.button) }))
         popover.delegate = self
         return popover
@@ -123,6 +125,36 @@ final class StatusItemController: NSObject {
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             popover.contentViewController?.view.window?.makeKey()
         }
+    }
+
+    // MARK: - Diagnostics export (T2.8)
+
+    private var exportTask: Task<Void, Never>?
+
+    /// Collects a dump off the main thread (the Sampler actor blocks ~2 s in
+    /// its IOReport window), then asks `NSSavePanel` where to write it.
+    private func exportDiagnostics() {
+        guard exportTask == nil else { return }
+        let sampler = self.sampler
+        let recent = history.recentSnapshots()
+        let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
+        exportTask = Task { [weak self] in
+            let dump = await sampler.collectDiagnostics(appVersion: appVersion, recentSnapshots: recent)
+            let data = try? Diagnostics.encodeJSON(dump)
+            guard let self else { return }
+            self.exportTask = nil
+            guard let data, let url = Self.savePanelURL() else { return }
+            try? data.write(to: url)
+        }
+    }
+
+    /// Save panel with the timestamped default name; nil when cancelled.
+    private static func savePanelURL() -> URL? {
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = Diagnostics.defaultFileName()
+        panel.allowedContentTypes = [.json]
+        guard panel.runModal() == .OK else { return nil }
+        return panel.url
     }
 
     // MARK: - Settings window

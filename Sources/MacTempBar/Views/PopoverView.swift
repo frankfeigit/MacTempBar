@@ -18,6 +18,7 @@ struct PopoverView: View {
     @ObservedObject var history: HistoryStore
     @ObservedObject var settings: AppSettings
     var openSettings: () -> Void
+    var exportDiagnostics: () -> Void
     /// Popover height cap: 85 % of the screen the status item lives on.
     var maxHeightProvider: () -> CGFloat
     @State private var showAllSensors = false
@@ -44,6 +45,7 @@ struct PopoverView: View {
             .font(.system(size: 11))
             HStack {
                 Button(settings.string(.settingsButton)) { openSettings() }
+                Button(settings.string(.exportDiagnostics)) { exportDiagnostics() }
                 Spacer()
                 Button(settings.string(.quit)) { NSApp.terminate(nil) }
             }

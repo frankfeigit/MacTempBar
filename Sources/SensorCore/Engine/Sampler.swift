@@ -74,6 +74,18 @@ public actor Sampler {
         start()
     }
 
+    /// T2.8: one-shot dump of every source for the diagnostics export.
+    /// Pauses the sampling loop while it runs (the C layer has global
+    /// state), then resumes it when it had been running. Blocks ~2 s
+    /// (IOReport window) — call off the main thread.
+    public func collectDiagnostics(appVersion: String?,
+                                   recentSnapshots: [Snapshot]?) -> ProbeDump {
+        let wasRunning = task != nil
+        stop()
+        defer { if wasRunning { start() } }
+        return Diagnostics.collect(appVersion: appVersion, recentSnapshots: recentSnapshots)
+    }
+
     public func setInterval(_ seconds: TimeInterval) {
         guard seconds > 0 else { return }
         interval = seconds
