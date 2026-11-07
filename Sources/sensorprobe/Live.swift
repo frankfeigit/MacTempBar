@@ -5,6 +5,7 @@ import SensorCore
 
 func runLive(_ args: [String]) {
     let debug = args.contains("--debug")
+    let perf = args.contains("--perf")
     let seconds = args.first(where: { Int($0) != nil }).flatMap(Int.init)
     setbuf(stdout, nil) // flush each line when piped
     let info = MachineInfo.current
@@ -12,17 +13,53 @@ func runLive(_ args: [String]) {
     if debug { runLiveDebug(seconds: seconds); return }
     let started = Date()
     let sampler = Sampler()
+    let collector = perf ? PerfCollector() : nil
     Task {
+        if let collector {
+            await sampler.setTimingsHandler { collector.add($0) }
+        }
         await sampler.start()
         for await snapshot in sampler.snapshots {
             print(liveLine(snapshot))
             if let seconds, Date().timeIntervalSince(started) >= TimeInterval(seconds) {
                 await sampler.stop()
+                collector?.report()
                 exit(0)
             }
         }
     }
     dispatchMain()
+}
+
+/// `--perf`: thread-safe per-phase timing accumulator (the handler runs on
+/// the Sampler actor while the CLI main loop uses dispatchMain).
+final class PerfCollector: @unchecked Sendable {
+    private let lock = NSLock()
+    private var samples: [SampleTimings] = []
+
+    func add(_ timings: SampleTimings) {
+        lock.lock()
+        samples.append(timings)
+        lock.unlock()
+    }
+
+    func report() {
+        lock.lock()
+        let samples = self.samples
+        lock.unlock()
+        guard !samples.isEmpty else { print("perf: no samples"); return }
+        print("perf over \(samples.count) samples (µs per sample):")
+        let phases: [(String, KeyPath<SampleTimings, Int>)] = [
+            ("smc", \.smc), ("hid", \.hid), ("ioreport", \.ioreport),
+            ("battery", \.battery), ("compute", \.compute), ("total", \.total),
+        ]
+        for (name, keyPath) in phases {
+            let values = samples.map { $0[keyPath: keyPath] }
+            let avg = Double(values.reduce(0, +)) / Double(values.count)
+            let label = name.padding(toLength: 9, withPad: " ", startingAt: 0)
+            print("  \(label) avg \(String(format: "%8.1f", avg)) µs  max \(values.max() ?? 0) µs")
+        }
+    }
 }
 
 /// `--debug`: drive an Aggregator directly (same profile metrics as Sampler)

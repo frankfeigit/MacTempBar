@@ -99,6 +99,46 @@ static io_service_t find_smc_service(void)
     return chosen;
 }
 
+/* Cached key info (perf): dataSize + dataType per key, so a steady-state
+ * read is ONE round-trip instead of two. Key types never change at runtime;
+ * the cache is cleared when the last client closes. Slot key 0 = empty
+ * (no real SMC key is "\0\0\0\0"). */
+typedef struct { uint32_t key; uint32_t dataSize; uint32_t dataType; } SMCCachedKey;
+#define SMC_CACHE_SLOTS 1024
+static SMCCachedKey gCache[SMC_CACHE_SLOTS];
+static int gCacheUsed = 0;
+
+static void cache_clear(void)
+{
+    memset(gCache, 0, sizeof(gCache));
+    gCacheUsed = 0;
+}
+
+static SMCCachedKey *cache_find(uint32_t key)
+{
+    uint32_t slot = (key >> 3) % SMC_CACHE_SLOTS;
+    for (int i = 0; i < SMC_CACHE_SLOTS; i++) {
+        SMCCachedKey *e = &gCache[slot];
+        if (e->key == key) return e;
+        if (e->key == 0) return NULL;
+        slot = (slot + 1) % SMC_CACHE_SLOTS;
+    }
+    return NULL;
+}
+
+static SMCCachedKey *cache_insert(uint32_t key)
+{
+    if (gCacheUsed >= SMC_CACHE_SLOTS) return NULL;   /* full: read uncached */
+    uint32_t slot = (key >> 3) % SMC_CACHE_SLOTS;
+    for (int i = 0; i < SMC_CACHE_SLOTS; i++) {
+        SMCCachedKey *e = &gCache[slot];
+        if (e->key == key) return e;
+        if (e->key == 0) { e->key = key; gCacheUsed++; return e; }
+        slot = (slot + 1) % SMC_CACHE_SLOTS;
+    }
+    return NULL;
+}
+
 int csmc_open(void)
 {
     if (gOpenCount > 0) {   /* already open: just take another reference */
@@ -123,32 +163,45 @@ void csmc_close(void)
     if (gOpenCount == 0) {
         IOServiceClose(gConn);
         gConn = 0;
+        cache_clear();
     }
 }
 
 int csmc_read(const char *key, CSMCValue *out)
 {
     if (!key || strlen(key) != 4 || !out) return -1;
+    uint32_t k = fourcc(key);
 
-    /* Step 1: key info (size + type). */
-    SMCParam in, info;
-    memset(&in, 0, sizeof(in));
-    in.key = fourcc(key);
-    in.data8 = kSMCReadKeyInfo;
-    if (smc_command(&in, &info) != 0) return -3;
+    /* Key info (size + type): cached after the first read. */
+    uint32_t dataSize, dataType;
+    SMCCachedKey *cached = cache_find(k);
+    if (cached) {
+        dataSize = cached->dataSize;
+        dataType = cached->dataType;
+    } else {
+        SMCParam in, info;
+        memset(&in, 0, sizeof(in));
+        in.key = k;
+        in.data8 = kSMCReadKeyInfo;
+        if (smc_command(&in, &info) != 0) return -3;
+        dataSize = info.keyInfo.dataSize;
+        dataType = info.keyInfo.dataType;
+        SMCCachedKey *slot = cache_insert(k);
+        if (slot) { slot->dataSize = dataSize; slot->dataType = dataType; }
+    }
 
-    /* Step 2: read the value. keyInfo.dataSize must be set before this call. */
-    SMCParam reply;
+    /* Read the value; keyInfo.dataSize must be set before this call. */
+    SMCParam in, reply;
     memset(&in, 0, sizeof(in));
-    in.key = fourcc(key);
-    in.keyInfo.dataSize = info.keyInfo.dataSize;
+    in.key = k;
+    in.keyInfo.dataSize = dataSize;
     in.data8 = kSMCReadBytes;
     if (smc_command(&in, &reply) != 0) return -3;
 
     memset(out, 0, sizeof(*out));
     memcpy(out->key, key, 4);
-    fourcc_to_str(info.keyInfo.dataType, out->type);
-    uint32_t n = info.keyInfo.dataSize;
+    fourcc_to_str(dataType, out->type);
+    uint32_t n = dataSize;
     if (n > 32) n = 32;
     out->size = n;
     memcpy(out->bytes, reply.bytes, n);

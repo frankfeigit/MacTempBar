@@ -8,28 +8,36 @@ import Foundation
 /// opened in `start()` and closed in `stop()`/deinit.
 public actor Sampler {
     /// Immutable per-run wiring derived from the profile or heuristics.
-    private struct Config {
+    struct Config {
         let cpuMetric: MachineProfile.TempMetric
         let gpuMetric: MachineProfile.TempMetric
         let resolver: MetricResolver
         /// SMC keys feeding the temperature metrics, read once per sample.
         let tempKeys: [String]
         let details: [MachineProfile.Detail]
+        /// True when a temperature metric falls back to HID (gates HID reads).
+        let hasHIDSources: Bool
     }
 
-    private let info = MachineInfo.current
+    // Module-internal: used by the Sampler+Wiring extension.
+    let info = MachineInfo.current
     private let aggregator = Aggregator()
-    private var interval: TimeInterval
+    // Module-internal: used by the Sampler+Lifecycle extension.
+    var interval: TimeInterval
     private var detailed = false
 
-    // Module-internal (not private): read by the Sampler+Details extension.
+    // Module-internal (not private): used by the Sampler+Details extension.
     var smc: SMCClient?
     var ioreport: IOReportEnergySource?
     var lastIOReport: (cpu: Double?, gpu: Double?, ane: Double?)?
+    /// IOReport perf gate: baseline established / sample taken this tick.
+    var ioreportPrimed = false
+    var ioreportSampledThisTick = false
     private var config: Config?
-    private var task: Task<Void, Never>?
+    // Module-internal: used by the Sampler+Lifecycle extension.
+    var task: Task<Void, Never>?
     /// Wall-clock time of the previous sample; drives the sleep-gap guard.
-    private var lastSampleDate: Date?
+    var lastSampleDate: Date?
 
     // AsyncStream is thread-safe; the compiler does not infer its Sendability.
     nonisolated(unsafe) private let stream: AsyncStream<Snapshot>
@@ -45,6 +53,16 @@ public actor Sampler {
     /// Snapshot stream; safe to iterate from any concurrency context.
     public nonisolated var snapshots: AsyncStream<Snapshot> { stream }
 
+    /// `sensorprobe live --perf`: called once per sample with the phase
+    /// timings. Set before `start()`; `nil` disables the measurement.
+    public func setTimingsHandler(_ handler: (@Sendable (SampleTimings) -> Void)?) {
+        timingsHandler = handler
+    }
+
+    // Module-internal: used by the Sampler+Lifecycle extension.
+    var timingsHandler: (@Sendable (SampleTimings) -> Void)?
+    var liveTimings: SampleTimings?
+
     // MARK: - Control
 
     /// Opens SMC/IOReport and starts the sampling loop (no-op when running).
@@ -53,6 +71,7 @@ public actor Sampler {
         smc = client
         ioreport = IOReportEnergySource()
         _ = ioreport?.sampleWatts() // first call only sets the baseline
+        ioreportPrimed = ioreport != nil
         config = buildConfig(smc: client)
         task = Task { [weak self] in await self?.runLoop() }
     }
@@ -66,6 +85,8 @@ public actor Sampler {
         ioreport = nil
         lastIOReport = nil
         lastSampleDate = nil
+        ioreportPrimed = false
+        ioreportSampledThisTick = false
     }
 
     /// T2.7 sleep/wake: close and reopen the hardware, then sample again.
@@ -106,19 +127,7 @@ public actor Sampler {
         cpuAggregateOverride = on ? .max : .avg
     }
 
-    private var cpuAggregateOverride: MachineProfile.Aggregate?
-
-    /// `cpuMetric` with `cpuAggregateOverride` applied to the first source.
-    private func effectiveCPUMetric(_ metric: MachineProfile.TempMetric) -> MachineProfile.TempMetric {
-        guard let override = cpuAggregateOverride, let first = metric.sources.first,
-              first.aggregate != override else { return metric }
-        let replaced = MachineProfile.TempSource(kind: first.kind, keys: first.keys,
-                                                 namePattern: first.namePattern,
-                                                 aggregate: override, label: first.label)
-        return MachineProfile.TempMetric(sources: [replaced] + metric.sources.dropFirst(),
-                                         fallbackToCpu: metric.fallbackToCpu,
-                                         holdSeconds: metric.holdSeconds)
-    }
+    var cpuAggregateOverride: MachineProfile.Aggregate?
 
     private func runLoop() async {
         while !Task.isCancelled {
@@ -129,72 +138,6 @@ public actor Sampler {
         }
     }
 
-    /// Sleep-gap guard (T2.7): `willSleepNotification` is unreliable during
-    /// DarkWake, so a wall-clock gap of more than 3 × the interval also means
-    /// "the machine slept". The first sample after such a gap is treated as
-    /// the first one after wake: the IOReport baseline is rebuilt (sleep
-    /// energy must never show up as a spike) and a gap point is recorded.
-    private func wakeGapDetected() -> Bool {
-        let now = Date()
-        defer { lastSampleDate = now }
-        guard let last = lastSampleDate, now.timeIntervalSince(last) > 3 * interval
-        else { return false }
-        _ = ioreport?.sampleWatts() // first call after a gap: baseline only
-        lastIOReport = nil
-        return true
-    }
-
-    /// All-nil snapshot: splits every sparkline instead of bridging the gap.
-    private func gapSnapshot() -> Snapshot {
-        Snapshot(date: Date(), cpuTemp: nil, cpuSource: nil, gpuTemp: nil, gpuSource: nil,
-                 systemPowerW: nil, powerSource: nil, fans: [], details: [])
-    }
-
-    // MARK: - Wiring
-
-    private func buildConfig(smc client: SMCClient) -> Config {
-        if let profile = ProfileStore.profile(for: info) {
-            let tempKeys = (profile.cpuTemp.sources + profile.gpuTemp.sources)
-                .flatMap { $0.keys ?? [] }
-            return Config(cpuMetric: profile.cpuTemp, gpuMetric: profile.gpuTemp,
-                          resolver: MetricResolver(profile: profile, isAppleSilicon: info.isAppleSilicon),
-                          tempKeys: tempKeys, details: profile.details ?? [])
-        }
-        // No profile: §2 heuristics + §3 chains for unknown machines.
-        let hidNames = HIDThermalSource.read().map(\.name)
-        let guess = HeuristicClassifier.classify(
-            smcKeys: client.allKeys().map { (key: $0, type: client.read($0)?.type ?? "") },
-            hidNames: hidNames, isAppleSilicon: info.isAppleSilicon)
-        var cpuSources = [MachineProfile.TempSource(kind: .smc, keys: guess.cpuTempKeys,
-                                                    namePattern: nil, aggregate: .max,
-                                                    label: "CPU (heuristic)")]
-        if !guess.hidCPUSensorNames.isEmpty {
-            cpuSources.append(MachineProfile.TempSource(kind: .hid, keys: nil, namePattern: "tdie",
-                                                        aggregate: .max, label: "SoC die (HID)"))
-        }
-        let gpuSources = guess.gpuTempKeys.isEmpty ? []
-            : [MachineProfile.TempSource(kind: .smc, keys: guess.gpuTempKeys,
-                                         namePattern: nil, aggregate: .max, label: "GPU (heuristic)")]
-        let chain = info.isAppleSilicon ? Self.appleSiliconChain : Self.intelChain
-        return Config(cpuMetric: MachineProfile.TempMetric(sources: cpuSources, fallbackToCpu: false),
-                      gpuMetric: MachineProfile.TempMetric(sources: gpuSources, fallbackToCpu: false),
-                      resolver: MetricResolver(candidates: chain, isAppleSilicon: info.isAppleSilicon),
-                      tempKeys: guess.cpuTempKeys + guess.gpuTempKeys, details: [])
-    }
-
-    /// §3 fallback chains for machines without a profile.
-    private static let appleSiliconChain = [
-        PowerCandidate(kind: .smc, detail: "PSTR", scope: "system"),
-        PowerCandidate(kind: .battery, detail: "systemLoad", scope: "system"),
-        PowerCandidate(kind: .ioreport, detail: "soc", scope: "SoC"),
-    ]
-    private static let intelChain = [
-        PowerCandidate(kind: .smc, detail: "PSTR", scope: "system"),
-        PowerCandidate(kind: .smc, detail: "PDTR", scope: "system"),
-        PowerCandidate(kind: .battery, detail: "vi", scope: "system"),
-        PowerCandidate(kind: .smc, detail: "PCPT", scope: "CPU only"),
-    ]
-
     // MARK: - One sample
 
     private func sampleNow() -> Snapshot {
@@ -204,33 +147,53 @@ public actor Sampler {
                             systemPowerW: nil, powerSource: nil, fans: [], details: [])
         }
 
+        liveTimings = timingsHandler == nil ? nil : SampleTimings()
+        ioreportSampledThisTick = false
+        let start = DispatchTime.now()
+        var mark = start
+
         let readings = config.tempKeys.compactMap { key -> SensorReading? in
             guard let value = smc.read(key) else { return nil }
             return SensorReading(key: key, bytes: value.bytes, value: value.value)
         }
-        let hid = HIDThermalSource.read()
-        let battery = BatteryTelemetrySource.read()
+        mark = elapsed(since: mark, into: \SampleTimings.smc)
 
-        // IOReport must be sampled before the resolver (it feeds the SoC
-        // source and the SystemLoad staleness reference).
-        if let sample = ioreport?.sampleWatts() {
-            lastIOReport = (sample.cpu, sample.gpu, sample.ane)
+        // Perf: HID costs ~100 ms per read; only run it when a metric can
+        // actually use it (SMC sources produced no plausible temperature)
+        // or the popover's detail list needs it.
+        let smcHealthy = readings.contains { value in
+            guard let value = value.value else { return false }
+            return Aggregator.isPlausibleTemperature(value)
         }
+        let needHID = detailed || (config.hasHIDSources && !smcHealthy)
+        let hid = needHID ? HIDThermalSource.read() : []
+        mark = elapsed(since: mark, into: \SampleTimings.hid)
+
+        let battery = BatteryTelemetrySource.read()
+        mark = elapsed(since: mark, into: \SampleTimings.battery)
+
+        // IOReport is sampled at most once per tick and only when needed:
+        // detail mode, or the resolver reading the SoC power source below.
+        if detailed { _ = socWattsSampled() }
+        mark = elapsed(since: mark, into: \SampleTimings.ioreport)
 
         let temps = aggregator.sample(cpu: effectiveCPUMetric(config.cpuMetric),
                                       gpu: config.gpuMetric,
                                       smc: readings, hid: hid, at: date)
         let power = config.resolver.sample(battery: battery, reference: powerReference(),
                                            read: readPower)
-        return Snapshot(date: date,
-                        cpuTemp: temps.cpu?.valueC, cpuSource: temps.cpu?.label,
-                        gpuTemp: temps.gpu?.valueC, gpuSource: temps.gpu?.label,
-                        systemPowerW: power?.value, powerSource: power?.source,
-                        fans: readFans(smc: smc),
-                        details: detailed ? readDetails(config.details, hid: hid) : [])
+        let snapshot = Snapshot(date: date,
+                                cpuTemp: temps.cpu?.valueC, cpuSource: temps.cpu?.label,
+                                gpuTemp: temps.gpu?.valueC, gpuSource: temps.gpu?.label,
+                                systemPowerW: power?.value, powerSource: power?.source,
+                                fans: readFans(smc: smc),
+                                details: detailed ? readDetails(config.details, hid: hid) : [])
+        reportTimings(since: start)
+        return snapshot
     }
 
     /// PSTR first, IOReport SoC as the alternate staleness reference (§3).
+    /// Uses only cached IOReport values — never triggers a sample.
     private func powerReference() -> Double? {
         if let pstr = smc?.read("PSTR")?.value, Aggregator.isPlausiblePower(pstr) { return pstr }
         return socWatts()
@@ -243,6 +206,30 @@ public actor Sampler {
         return Aggregator.isPlausiblePower(watts) ? watts : nil
     }
 
+    /// On-demand IOReport sample (perf): called only when the SoC power
+    /// source or detail mode actually needs watts. At most one real sample
+    /// per tick; the first sample after (re)opening only sets the baseline.
+    private func socWattsSampled() -> Double? {
+        if ioreportSampledThisTick { return socWatts() }
+        ioreportSampledThisTick = true
+        guard let ioreport else { return nil }
+        let start = DispatchTime.now()
+        defer {
+            if liveTimings != nil {
+                let micros = Int(DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds) / 1000
+                liveTimings?.ioreport += micros
+            }
+        }
+        if !ioreportPrimed {
+            _ = ioreport.sampleWatts() // baseline only
+            ioreportPrimed = true
+            return nil
+        }
+        guard let sample = ioreport.sampleWatts() else { return nil }
+        lastIOReport = (sample.cpu, sample.gpu, sample.ane)
+        return socWatts()
+    }
+
     /// MetricResolver reader: candidate detail → watts (§3).
     private func readPower(_ candidate: PowerCandidate, battery: BatteryTelemetry?) -> Double? {
         let watts: Double?
@@ -253,7 +240,7 @@ public actor Sampler {
             watts = candidate.detail == "vi"
                 ? battery.voltageV * abs(battery.amperageA)
                 : battery.systemLoadW
-        case .ioreport: watts = socWatts()
+        case .ioreport: watts = socWattsSampled()
         case .hid: watts = nil
         }
         guard let watts, Aggregator.isPlausiblePower(watts) else { return nil }

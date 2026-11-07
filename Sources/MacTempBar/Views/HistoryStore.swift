@@ -73,7 +73,9 @@ struct MetricSeries: Identifiable {
 final class HistoryStore: ObservableObject {
     static let capacity = 300
 
-    @Published private(set) var snapshots: [Snapshot] = []
+    /// Not `@Published`: while the popover is closed nothing may publish (perf);
+    /// `record(_:publishing:)` and `refresh()` fire `objectWillChange` manually.
+    private(set) var snapshots: [Snapshot] = []
 
     /// T2.7: while paused (sleep / screen lock) nothing is recorded and the
     /// resume inserts an all-nil gap snapshot so the sparklines break
@@ -85,7 +87,9 @@ final class HistoryStore: ObservableObject {
         Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.frank.mactempbar", category: "lifecycle")
     }
 
-    func record(_ snapshot: Snapshot) {
+    /// Records one snapshot. `publishing` (popover open) fires
+    /// `objectWillChange`; closed, recording stays silent (perf).
+    func record(_ snapshot: Snapshot, publishing: Bool = false) {
         guard !paused else { return }
         // One gap marker is enough: never stack two (resume + wakeGap guard).
         if snapshot.isGap, snapshots.last?.isGap == true {
@@ -102,6 +106,12 @@ final class HistoryStore: ObservableObject {
             lifecycleLog.log("record date \(epoch, privacy: .public) first")
         }
         append(snapshot)
+        if publishing { objectWillChange.send() }
+    }
+
+    /// Popover about to open: publish the silently-collected history once.
+    func refresh() {
+        objectWillChange.send()
     }
 
     /// Pauses recording (sleep/lock) or resumes it (wake/unlock) with a gap.

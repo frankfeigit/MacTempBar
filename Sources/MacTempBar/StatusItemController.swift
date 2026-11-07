@@ -192,8 +192,11 @@ final class StatusItemController: NSObject {
 
     private func update(_ snapshot: Snapshot) {
         lastSnapshot = snapshot
-        store.snapshot = snapshot
-        history.record(snapshot) // keeps filling while the popover is closed
+        // Perf: while the popover is closed nothing SwiftUI-observed changes;
+        // the history records silently and refreshes once when it opens.
+        let shown = popover.isShown
+        if shown { store.snapshot = snapshot }
+        history.record(snapshot, publishing: shown)
         render(Self.title(for: snapshot, settings: settings))
     }
 
@@ -229,11 +232,17 @@ final class StatusItemController: NSObject {
     }
 
     private func render(_ text: String) {
+        // Perf: identical title (the common case between changes) — skip the
+        // NSAttributedString rebuild and the status-item redraw entirely.
+        guard text != lastRenderedTitle else { return }
+        lastRenderedTitle = text
         statusItem.button?.attributedTitle = NSAttributedString(string: text, attributes: [
             .font: Self.font,
             .foregroundColor: NSColor.labelColor,
         ])
     }
+
+    private var lastRenderedTitle: String?
 
     /// `CPU 54°` / `CPU --` — the space keeps the prefix from reading as a unit.
     private static func prefixed(_ prefix: String, _ value: Double?, _ unit: String) -> String {
@@ -253,8 +262,13 @@ final class StatusItemController: NSObject {
 
 extension StatusItemController: NSPopoverDelegate {
     /// Detailed reads (popover's "全部传感器") only while it is open.
+    /// Also publishes the silently-collected history once (perf).
     nonisolated func popoverWillShow(_ notification: Notification) {
-        Task { await sampler.setDetailed(true) }
+        Task { @MainActor in
+            store.snapshot = lastSnapshot
+            history.refresh()
+            await sampler.setDetailed(true)
+        }
     }
 
     /// The disclosure control would otherwise grab keyboard focus and show a
