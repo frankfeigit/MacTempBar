@@ -36,7 +36,8 @@ codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$app"
 
 # 4. Verify signature and hardened runtime flag.
 codesign --verify --strict --verbose=2 "$app"
-if ! codesign -dv --verbose=2 "$app" 2>&1 | grep -qF 'flags=0x10000(runtime)'; then
+sig_info="$(codesign -dv --verbose=2 "$app" 2>&1)"
+if [[ "$sig_info" != *"flags=0x10000(runtime)"* ]]; then
     echo "error: hardened runtime flag (0x10000) missing from codesign -dv output" >&2
     codesign -dv "$app" 2>&1 >&2
     exit 1
