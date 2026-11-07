@@ -6,3 +6,10 @@ DerivedData/
 /build/
 *.zip
 build/*.zip
+
+# private dev docs (local only)
+AGENTS.md
+PLAN.md
+docs/plan/
+Fixtures/*/*-version.txt
+RELEASE_NOTES_*.md
