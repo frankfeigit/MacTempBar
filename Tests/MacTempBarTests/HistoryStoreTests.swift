@@ -16,7 +16,7 @@ final class HistoryStoreTests: XCTestCase {
         let t = Date(timeIntervalSince1970: 1_700_000_000)
         store.record(snapshot(power: 10, at: t))
         store.record(snapshot(power: 11, at: t.addingTimeInterval(60)))
-        let power = store.series(AppSettings()).first { $0.id == "power" }!
+        let power = store.series(AppSettings(), now: t.addingTimeInterval(60)).first { $0.id == "power" }!
         let segments = SparklineView.segments(from: power.points, interval: power.interval)
         XCTAssertEqual(segments.count, 2)
     }
@@ -30,7 +30,7 @@ final class HistoryStoreTests: XCTestCase {
         store.record(gap(at: t.addingTimeInterval(75)))
         store.record(snapshot(power: 11, at: t.addingTimeInterval(77)))
 
-        let power = store.series(AppSettings()).first { $0.id == "power" }!
+        let power = store.series(AppSettings(), now: t.addingTimeInterval(77)).first { $0.id == "power" }!
         XCTAssertEqual(power.points.count, 3)
         XCTAssertNil(power.points[1].value)
         let segments = SparklineView.segments(from: power.points, interval: power.interval)
@@ -45,6 +45,23 @@ final class HistoryStoreTests: XCTestCase {
         store.record(gap(at: t.addingTimeInterval(75)))
         store.record(gap(at: t.addingTimeInterval(76)))
         XCTAssertEqual(store.snapshots.count, 2)
+    }
+
+    /// Snapshots older than the 10-minute sparkline window are excluded from
+    /// both plotted points and the min–max range text.
+    func testSeriesFiltersSnapshotsOlderThanWindow() {
+        let store = HistoryStore()
+        let now = Date(timeIntervalSince1970: 1_700_001_000)
+        store.record(snapshot(power: 99, at: now.addingTimeInterval(-900)))
+        store.record(snapshot(power: 88, at: now.addingTimeInterval(-601)))
+        store.record(snapshot(power: 20, at: now.addingTimeInterval(-600)))
+        store.record(snapshot(power: 25, at: now))
+
+        let power = store.series(AppSettings(), now: now).first { $0.id == "power" }!
+        XCTAssertEqual(power.points.count, 2)
+        XCTAssertEqual(power.minValue, 20)
+        XCTAssertEqual(power.maxValue, 25)
+        XCTAssertEqual(power.rangeText, "20.0–25.0W")
     }
 
     private func gap(at date: Date) -> Snapshot {

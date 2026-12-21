@@ -14,6 +14,9 @@ struct SparklineView: View {
         VStack(alignment: .trailing, spacing: 2) {
             chart
                 .frame(width: 90, height: 26)
+                // Swift Charts does not clip marks outside its scale domains;
+                // never let the line spill over the value text.
+                .clipped()
 
             Text(series.rangeText)
                 .font(.system(size: 8))
