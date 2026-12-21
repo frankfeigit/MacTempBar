@@ -143,12 +143,11 @@ final class HistoryStore: ObservableObject {
     /// seen in the history — fan count follows the snapshots (1 or 2).
     /// Titles follow the current language; temperature values are converted
     /// for display only (T2.5).
-    func series(_ settings: AppSettings) -> [MetricSeries] {
+    func series(_ settings: AppSettings, now: Date = Date()) -> [MetricSeries] {
         let tempUnit = settings.temperatureUnitSymbol
         // Minimum spans in display units: 2 °C == 3.6 °F.
         let tempSpan = settings.unit == .fahrenheit ? 3.6 : 2.0
         let interval = TimeInterval(settings.refreshInterval)
-        let now = Date()
         // The buffer is count-based (300 samples), so at slow refresh rates or
         // across sleep gaps it reaches back further than the chart's 10-minute
         // x-domain. Points outside the domain are drawn outside the plot area
